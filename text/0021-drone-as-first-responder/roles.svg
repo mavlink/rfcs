@@ -1,0 +1,817 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="758" viewBox="0 0 960 758" role="img" aria-labelledby="roles-title roles-desc">
+<title id="roles-title">The roles of a DFR system, and the places where the task manager can run</title>
+<desc id="roles-desc">Top, six cards, one per role, each with a drawing, what the role does, where it runs and its MAVLink identity. Aircraft: flies and reports telemetry, health, camera and Remote ID; its own system, on a flight controller; MAV_COMP_ID_AUTOPILOT1 and its vehicle MAV_TYPE. Dock: stores, charges, launches and recovers aircraft and reports its state and weather; its own system, on a dock controller; MAV_TYPE_CHARGING_STATION. Task manager: accepts tasks and decides how to fly them, and reports task status and readiness; it runs in place A, B or C below; MAV_PROTOCOL_CAPABILITY_TASK_MANAGER. Remote pilot station: holds control, confirms or declines tasks and can take direct control at any time; on a ground control station; MAV_TYPE_GCS and CONTROL_STATUS.gcs_main. Requester: asks for tasks, follows their status and cancels them; dispatch software, a CAD bridge or a GCS; any system the task manager authorizes. Observer: shows or records status and changes nothing, for example a unit board, a map, a TAK bridge or records; on anything; read only. Below, a band for the requester, dispatch software or a CAD bridge, says that it uses the same messages wherever the task manager runs: TASK_REQUEST, TASK_STATUS, TASK_MANAGER_STATUS, TASK_ESTIMATE and MAV_CMD_TASK_CANCEL. A line runs from the band into each of three scenes, which show the three places. A, on the vehicle side, in the flight controller or a companion computer: the requester's link reaches a cell tower and then, dashed, the aircraft, which carries the task manager; a local link joins the aircraft to its closed dock on a rooftop. The manager flies the task with local modes and commands, and keeps going if the requester's link drops. B, on the dock controller: the requester's link reaches the dock over the cell tower, and the dock, which carries the task manager, commands the aircraft above it over a local link. C, in a provider's gateway: the requester's link reaches a gateway server in the provider's cloud, which carries the task manager and reaches its fleet over the cell tower: one aircraft out on a task and two aircraft in their docks. It accepts tasks for many aircraft and assigns aircraft to each task (TASK_MANAGER_CAP_FLAGS_FLEET). A green note under A and B says that acceptance, the deadline check, cancellation and recovery are local there, and that the requester needs only occasional contact, which suits poor or intermittent links. An amber note under C says that the backhaul sits between the manager and the aircraft, and that when it fails the aircraft continues on its last instruction under its own failsafes. A legend explains the solid MAVLink link, the dashed backhaul to the unit, which can drop, and the ring that marks where the task manager runs.</desc>
+<defs>
+<marker id="ah3a5ccc" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3a5ccc"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="959" height="757" rx="10" fill="#ffffff" stroke="#e2e2e3"/>
+<rect x="24" y="24" width="296" height="122" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<rect x="36" y="34" width="62" height="46" rx="6" fill="#ffffff" stroke="#5672cd" stroke-width="1"/>
+<path d="M67 59L49 51.8" fill="none" stroke="#3451b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="60.8,55.9 50.2,51.2 50,51.7 60.6,56.3" fill="#5672cd"/>
+<path d="M67 59L85 51.8" fill="none" stroke="#3451b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="73.4,56.3 84,51.7 83.8,51.2 73.2,55.9" fill="#5672cd"/>
+<path d="M67 59L49 66.2" fill="none" stroke="#3451b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="60.6,60.9 50,65.6 50.2,66.1 60.8,61.4" fill="#5672cd"/>
+<path d="M67 59L85 66.2" fill="none" stroke="#3451b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="73.2,61.4 83.8,66.1 84,65.6 73.4,60.9" fill="#5672cd"/>
+<path d="M49 51.8L49 48.8" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="49" cy="48.8" rx="10.2" ry="2.7" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<ellipse cx="49" cy="48.8" rx="6.6" ry="1.6" fill="#f4f5ff"/>
+<polygon points="39.7,49.8 47.8,48.3 58.3,47.8 50.2,49.3" fill="#5672cd"/>
+<circle cx="49" cy="48.8" r="1.5" fill="#3451b2"/>
+<circle cx="48.6" cy="48.5" r="0.5" fill="#5672cd"/>
+<path d="M85 51.8L85 48.8" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="85" cy="48.8" rx="10.2" ry="2.7" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<ellipse cx="85" cy="48.8" rx="6.6" ry="1.6" fill="#f4f5ff"/>
+<polygon points="75.7,49.8 83.8,48.3 94.3,47.8 86.2,49.3" fill="#5672cd"/>
+<circle cx="85" cy="48.8" r="1.5" fill="#3451b2"/>
+<circle cx="84.6" cy="48.5" r="0.5" fill="#5672cd"/>
+<path d="M49 66.2L49 63.2" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="49" cy="63.2" rx="10.2" ry="2.7" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<ellipse cx="49" cy="63.2" rx="6.6" ry="1.6" fill="#f4f5ff"/>
+<polygon points="39.7,64.2 47.8,62.7 58.3,62.2 50.2,63.7" fill="#5672cd"/>
+<circle cx="49" cy="63.2" r="1.5" fill="#3451b2"/>
+<circle cx="48.6" cy="62.9" r="0.5" fill="#5672cd"/>
+<path d="M85 66.2L85 63.2" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="85" cy="63.2" rx="10.2" ry="2.7" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<ellipse cx="85" cy="63.2" rx="6.6" ry="1.6" fill="#f4f5ff"/>
+<polygon points="75.7,64.2 83.8,62.7 94.3,62.2 86.2,63.7" fill="#5672cd"/>
+<circle cx="85" cy="63.2" r="1.5" fill="#3451b2"/>
+<circle cx="84.6" cy="62.9" r="0.5" fill="#5672cd"/>
+<path d="M61.6 62.6L58.6 69.8" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.7 69.8L56.5 69.8" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72.4 62.6L75.4 69.8" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M73.3 69.8L77.5 69.8" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70.6 54.8L70.6 52.4" fill="none" stroke="#3451b2" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="68.4" y="50.7" width="4.3" height="1.8" rx="0.9" fill="#5672cd" stroke="#3451b2" stroke-width="0.7"/>
+<rect x="58.6" y="54.2" width="16.8" height="9" rx="3.6" fill="#ff6600"/>
+<path d="M58.6 58.7H75.4V59.6A3.6 3.6 0 0 1 71.8 63.2H62.2A3.6 3.6 0 0 1 58.6 59.6Z" fill="#df5a00"/>
+<rect x="61.3" y="55.2" width="7.5" height="1.6" rx="0.8" fill="#ffa66b"/>
+<rect x="58.6" y="54.2" width="16.8" height="9" rx="3.6" fill="none" stroke="#c45000" stroke-width="0.8"/>
+<rect x="64.9" y="62.2" width="4.2" height="1.6" rx="0.6" fill="#3c3c43"/>
+<rect x="64" y="63.3" width="6" height="4.3" rx="1.6" fill="#3c3c43"/>
+<circle cx="67.5" cy="65.5" r="1.4" fill="#ffffff"/>
+<circle cx="67.5" cy="65.5" r="0.8" fill="#3451b2"/>
+<circle cx="67.1" cy="65.1" r="0.3" fill="#ffffff"/>
+<text x="112" y="53" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">Aircraft</text>
+<text x="112" y="72" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">own system, on a flight controller</text>
+<text x="38" y="99" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Flies; reports telemetry, health,</text>
+<text x="38" y="116" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">camera and Remote ID</text>
+<rect x="38" y="121" width="159.6" height="20" rx="4" fill="#d6d8ff"/>
+<text x="44" y="135" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">MAV_COMP_ID_AUTOPILOT1</text>
+<rect x="203.6" y="121" width="65.7" height="20" rx="4" fill="#d6d8ff"/>
+<text x="209.6" y="135" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">MAV_TYPE</text>
+<rect x="332" y="24" width="296" height="122" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<rect x="344" y="34" width="62" height="46" rx="6" fill="#ffffff" stroke="#5672cd" stroke-width="1"/>
+<rect x="359" y="56" width="32" height="16" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="363" y="60" width="24" height="8" rx="2" fill="#e9eaff"/>
+<rect x="364.5" y="55.1" width="21" height="5.4" rx="0" fill="#e9eaff"/>
+<rect x="367.4" y="65" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="380.2" y="65" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="367" y="64" width="16" height="2" rx="1" fill="#5672cd"/>
+<polygon points="359,56 363,56 350,41 346,43" fill="#ffffff" stroke="#3451b2" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="362.1,54.9 349.9,41.9 348.9,42.7 361.1,55.7" fill="#e9eaff"/>
+<circle cx="360.4" cy="56.3" r="1.3" fill="#3451b2"/>
+<polygon points="391,56 387,56 400,41 404,43" fill="#ffffff" stroke="#3451b2" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="388.9,55.7 401.1,42.7 400.1,41.9 387.9,54.9" fill="#e9eaff"/>
+<circle cx="389.6" cy="56.3" r="1.3" fill="#3451b2"/>
+<text x="420" y="53" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">Dock</text>
+<text x="420" y="72" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">own system, on a dock controller</text>
+<text x="346" y="99" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Stores, charges, launches and recovers</text>
+<text x="346" y="116" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">aircraft; reports its state and weather</text>
+<rect x="346" y="121" width="179.8" height="20" rx="4" fill="#d6d8ff"/>
+<text x="352" y="135" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">MAV_TYPE_CHARGING_STATION</text>
+<rect x="640" y="24" width="296" height="122" rx="8" fill="#e9eaff" stroke="#3451b2" stroke-width="2.2"/>
+<rect x="652" y="34" width="62" height="46" rx="6" fill="#ffffff" stroke="#5672cd" stroke-width="1"/>
+<path d="M676 40L676 46" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M676 68L676 74" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M666 50L672 50" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M694 50L700 50" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M680.7 40L680.7 46" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M680.7 68L680.7 74" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M666 54.7L672 54.7" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M694 54.7L700 54.7" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M685.3 40L685.3 46" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M685.3 68L685.3 74" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M666 59.3L672 59.3" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M694 59.3L700 59.3" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M690 40L690 46" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M690 68L690 74" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M666 64L672 64" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M694 64L700 64" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="671" y="45" width="24" height="24" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="678" y="52" width="10" height="10" rx="2" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<circle cx="676" cy="50" r="1.6" fill="#3451b2"/>
+<text x="728" y="53" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">Task manager</text>
+<text x="728" y="72" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">in place A, B or C below</text>
+<text x="654" y="99" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Accepts tasks and decides how to fly</text>
+<text x="654" y="116" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">them; reports task status and readiness</text>
+<rect x="654" y="121" width="253.6" height="20" rx="4" fill="#d6d8ff"/>
+<text x="660" y="135" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">MAV_PROTOCOL_CAPABILITY_TASK_MANAGER</text>
+<rect x="24" y="156" width="296" height="122" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<rect x="36" y="166" width="62" height="46" rx="6" fill="#ffffff" stroke="#5672cd" stroke-width="1"/>
+<rect x="46" y="171" width="42" height="31.2" rx="3" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="49.5" y="174.5" width="35" height="24.2" rx="1.5" fill="#f6f6f7"/>
+<image x="57" y="176.6" width="20" height="20" preserveAspectRatio="xMidYMid meet" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJMYXllcl8xIiB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHg9IjAiIHk9IjAiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDcyIDcyIj4KICAgIDxzdHlsZSBpZD0ic3R5bGU4NzMiIHR5cGU9InRleHQvY3NzIj4KICAgICAgICAuc3Qxe2ZpbGw6IzRiMmM2ZH0uc3Qye2ZpbGw6IzVlY2JmMX0KICAgIDwvc3R5bGU+CiAgICA8cGF0aCBpZD0icGF0aDg3Ny0zIiBkPSJNNTAuOTIyLjMwMUgyMS4wNzhDOS43NjMuODAzLjczOSA5LjQxNy4zMDIgMjEuMDc3VjUwLjkyQy43OCA2Mi40MTEgOS43NjYgNzEuMjQ2IDIxLjA3OCA3MS42OTdINTAuOTJjMTEuNDQ4LS4zMzEgMjAuNTMzLTkuODM0IDIwLjc3Ni0yMC43NzZWMjEuMDc3QzcxLjM0MiAxMC4yODQgNjIuOTI1LjczNSA1MC45MjIuMzAxIiBjbGFzcz0ic3QxIiBzdHlsZT0iZmlsbDojZmZmO2ZpbGwtb3BhY2l0eToxIi8+CiAgICA8cGF0aCBpZD0icGF0aDg3Ny0xIiBkPSJNNDkuNjY5IDMuMzAySDIyLjMzYy0xMC44NTctLjM3OS0xOS40IDguNDk1LTE5LjAzIDE5LjAzVjQ5LjY3Yy0uMzQ4IDEwLjYyMiA4LjQwMiAxOS4zODkgMTkuMDMgMTkuMDMyaDI3LjMzN2MxMC43ODguMTY0IDE5LjM0NS04LjIxIDE5LjAzLTE5LjAzdi0yNy4zNGMuMjgtMTAuODM3LTguNDcxLTE5LjMxNC0xOS4wMy0xOS4wMzFaIiBjbGFzcz0ic3QxIiBzdHlsZT0iZmlsbDojNGIyYzZkO2ZpbGwtb3BhY2l0eTouOTk2MTExMTUiLz4KICAgIDxwYXRoIGlkPSJwYXRoODc5IiBkPSJNMzQuNyAxMi42MDdoLS4xMzdjLTExLjQyMy45OTItMjAuNTIgMTAuMTIzLTIxLjU0NiAyMS41NDZ2LjI0YzAgLjc1Mi42MTYgMS4zMzQgMS4zMzQgMS4zMzRzMS4zLS41ODEgMS4zMzQtMS4yNjVjLjg1NS0xMC4xNTcgOC45Ni0xOC4yNjMgMTkuMDg0LTE5LjE1MmExLjMzMyAxLjMzMyAwIDAgMCAxLjI2NS0xLjI2NXYtLjA2OGMuMDM0LS43ODgtLjU4MS0xLjM3LTEuMzM0LTEuMzciIGNsYXNzPSJzdDIiLz4KICAgIDxwYXRoIGlkPSJwYXRoODgxIiBkPSJNMzQuNyAxNy45MDhoLS4xNzFjLTguNTg0Ljk5Mi0xNS4zOSA3Ljk2OS0xNi4yMTEgMTYuMjc5di4xNzFjMCAuNzUyLjYxNiAxLjMzNCAxLjMzNCAxLjMzNHMxLjMtLjU4MSAxLjMzNC0xLjI2NXYtLjAzNGMuODU1LTcuMjUgNi41NjYtMTIuOTk2IDEzLjc4My0xMy44NTFhMS4zMzMgMS4zMzMgMCAwIDAgMS4yNjUtMS4yNjV2LS4wNjhjLjAzNC0uNzE5LS41ODEtMS4zMDEtMS4zMzQtMS4zMDEiIGNsYXNzPSJzdDIiLz4KICAgIDxwYXRoIGlkPSJwYXRoODgzIiBkPSJNMzQuNyAyMy4yNDNjLS4wNjggMC0uMTcxIDAtLjIzOS4wMzQtNS41MDYuOTIzLTkuODUgNS4zMDEtMTAuNzczIDEwLjgwN3YuMDM0YzAgLjA2OC0uMDM0LjIwNS0uMDM0LjIzOSAwIC43NTIuNTgxIDEuMzM0IDEuMzM0IDEuMzM0aC4xNzFjLjYxNi0uMDY4IDEuMTI5LS41ODEgMS4xNjMtMS4xOTd2LS4xMzdjLjc4Ny00LjI3NSA0LjE3Mi03LjY2MSA4LjQ4Mi04LjQ0N2guMDY4Yy42NS0uMDY4IDEuMTYzLS42MTYgMS4xNjMtMS4yNjV2LS4wNjhjLjAzMy0uNzE4LS41ODItMS4zMzQtMS4zMzUtMS4zMzQiIGNsYXNzPSJzdDIiLz4KICAgIDxwYXRoIGlkPSJwYXRoODgzLTMiIGQ9Im00OS43NDggNTUuODAyLTMuNjU5LTMuNjU5Yy0yLjczNiAxLjY0Mi01Ljk1MSAyLjU2NS05LjM3MSAyLjU2NS05LjUwOCAwLTE3LjM3NC03LjIxNi0xOC4zMzEtMTYuNDg0aDcuOTY5YTEwLjUyIDEwLjUyIDAgMCAwIDExLjQyMyA4LjU1IDkuNCA5LjQgMCAwIDAgMi4zOTQtLjU0N2wtMy43MjgtMy43MjggNS42MDktNS42MDkgNC4wNyA0LjAzNmMuNTQ3LTEuMTI5LjkyMy0yLjM2IDEuMDYtMy42NTkuNTQ3LTUuNjQzLTMuMzUyLTEwLjQ2NS04LjU4NC0xMS4zODl2LTcuOTY5YzkuMjY4Ljk1OCAxNi41MTkgOC43ODkgMTYuNTE5IDE4LjMzMSAwIDMuODY1LTEuMTk3IDcuNDktMy4yNDkgMTAuNDMxbDMuNDg4IDMuNDg4eiIgY2xhc3M9InN0MiIgc3R5bGU9ImZpbGw6I2ZmZjtmaWxsLW9wYWNpdHk6MSIvPgo8L3N2Zz4K"/>
+<polygon points="41,203.2 93,203.2 88,209.2 46,209.2" fill="#f6f6f7" stroke="#3451b2" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="53" y="204.7" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="56.6" y="204.7" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="60.2" y="204.7" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="63.8" y="204.7" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="67.4" y="204.7" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="71" y="204.7" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="74.6" y="204.7" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="78.2" y="204.7" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="61.5" y="207.1" width="11" height="1.1" rx="0.5" fill="#c2c2c4"/>
+<text x="112" y="185" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">Remote pilot station</text>
+<text x="112" y="204" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">on a ground control station</text>
+<text x="38" y="231" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Holds control, confirms or declines tasks,</text>
+<text x="38" y="248" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">can take direct control at any time</text>
+<rect x="38" y="253" width="92.5" height="20" rx="4" fill="#d6d8ff"/>
+<text x="44" y="267" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">MAV_TYPE_GCS</text>
+<rect x="136.5" y="253" width="166.3" height="20" rx="4" fill="#d6d8ff"/>
+<text x="142.5" y="267" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">CONTROL_STATUS.gcs_main</text>
+<rect x="332" y="156" width="296" height="122" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<rect x="344" y="166" width="62" height="46" rx="6" fill="#ffffff" stroke="#5672cd" stroke-width="1"/>
+<rect x="348" y="173" width="36" height="22.3" rx="3" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="351.5" y="176.5" width="29" height="15.3" rx="1.5" fill="#f6f6f7"/>
+<rect x="352.6" y="177.6" width="12.3" height="5.5" rx="0.8" fill="#e1e1e3"/>
+<rect x="352.6" y="185.3" width="12.3" height="5.5" rx="0.8" fill="#e1e1e3"/>
+<rect x="367.1" y="177.6" width="12.3" height="5.5" rx="0.8" fill="#e1e1e3"/>
+<rect x="367.1" y="185.3" width="12.3" height="5.5" rx="0.8" fill="#e1e1e3"/>
+<polygon points="353.4,189.8 379.4,184 378.6,180.7 352.6,186.5" fill="#f6f6f7"/>
+<polygon points="360.1,178.6 364.4,190.9 367.6,189.8 363.3,177.4" fill="#f6f6f7"/>
+<path d="M353 188.2L379 182.4" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M361.7 178L366 190.3" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M372.5 184l-3.6 -6a4.2 4.2 0 1 1 7.2 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="372.5" cy="178.7" r="1.3" fill="#ffffff"/>
+<circle cx="366" cy="193.6" r="0.8" fill="#5672cd"/>
+<polygon points="363.8,195.3 368.2,195.3 369,201.7 363,201.7" fill="#3451b2"/>
+<rect x="358.1" y="201.3" width="15.8" height="3" rx="1.5" fill="#3451b2"/>
+<path d="M387.7 186a6.3 6.3 0 0 1 12.6 0" fill="none" stroke="#3451b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="385.6" y="184.6" width="4.2" height="7" rx="1.4" fill="#5672cd"/>
+<rect x="388.8" y="185.4" width="1.3" height="5.3" rx="0.6" fill="#3451b2"/>
+<rect x="398.2" y="184.6" width="4.2" height="7" rx="1.4" fill="#5672cd"/>
+<rect x="398" y="185.4" width="1.3" height="5.3" rx="0.6" fill="#3451b2"/>
+<path d="M387.7 191.6q0 4.2 4.9 4.9" fill="none" stroke="#3451b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="391.9" y="195.5" width="2.7" height="1.8" rx="0.9" fill="#3451b2"/>
+<text x="420" y="185" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">Requester</text>
+<text x="420" y="204" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">dispatch, CAD bridge or GCS</text>
+<text x="346" y="231" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Asks for tasks, follows their status</text>
+<text x="346" y="248" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">and cancels them</text>
+<text x="346" y="267" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">any system the task manager authorizes</text>
+<rect x="640" y="156" width="296" height="122" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<rect x="652" y="166" width="62" height="46" rx="6" fill="#ffffff" stroke="#5672cd" stroke-width="1"/>
+<rect x="669" y="169" width="28" height="40" rx="5" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="673" y="175" width="20" height="26" rx="1.5" fill="#f6f6f7"/>
+<circle cx="683" cy="172" r="0.9" fill="#5672cd"/>
+<circle cx="683" cy="204.5" r="1.6" fill="#3451b2"/>
+<image x="672" y="179" width="22" height="24" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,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"/>
+<text x="728" y="185" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">Observer</text>
+<text x="728" y="204" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">on anything</text>
+<text x="654" y="231" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Shows or records status, changes nothing:</text>
+<text x="654" y="248" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">unit board, map, TAK bridge, records</text>
+<text x="654" y="267" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">read only</text>
+<rect x="24" y="290" width="912" height="52" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<rect x="40" y="299" width="40" height="24.8" rx="3" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="43.5" y="302.5" width="33" height="17.8" rx="1.5" fill="#f6f6f7"/>
+<rect x="44.6" y="303.6" width="14.3" height="6.7" rx="0.8" fill="#e1e1e3"/>
+<rect x="44.6" y="312.5" width="14.3" height="6.7" rx="0.8" fill="#e1e1e3"/>
+<rect x="61.1" y="303.6" width="14.3" height="6.7" rx="0.8" fill="#e1e1e3"/>
+<rect x="61.1" y="312.5" width="14.3" height="6.7" rx="0.8" fill="#e1e1e3"/>
+<polygon points="45.4,317.5 75.4,311.1 74.6,307.8 44.6,314.2" fill="#f6f6f7"/>
+<polygon points="53.6,304.5 58.4,319.3 61.6,318.3 56.8,303.5" fill="#f6f6f7"/>
+<path d="M45 315.9L75 309.4" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55.2 304L60 318.8" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67.2 310.9l-3.6 -6a4.2 4.2 0 1 1 7.2 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="67.2" cy="305.6" r="1.3" fill="#ffffff"/>
+<circle cx="60" cy="322.1" r="0.8" fill="#5672cd"/>
+<polygon points="57.8,323.8 62.2,323.8 63,330.2 57,330.2" fill="#3451b2"/>
+<rect x="51.2" y="329.8" width="17.6" height="3" rx="1.5" fill="#3451b2"/>
+<path d="M86.8 312a7.2 7.2 0 0 1 14.4 0" fill="none" stroke="#3451b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88.7 308.3A6.5 6.5 0 0 1 99.3 308.3L98.4 308.9A5.4 5.4 0 0 0 89.6 308.9Z" fill="#5672cd"/>
+<rect x="84.4" y="310.4" width="4.8" height="8" rx="1.6" fill="#5672cd"/>
+<rect x="88" y="311.4" width="1.4" height="6.1" rx="0.7" fill="#3451b2"/>
+<rect x="98.8" y="310.4" width="4.8" height="8" rx="1.6" fill="#5672cd"/>
+<rect x="98.6" y="311.4" width="1.4" height="6.1" rx="0.7" fill="#3451b2"/>
+<path d="M86.8 318.4q0 4.8 5.6 5.6" fill="none" stroke="#3451b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="91.6" y="322.9" width="3" height="2.1" rx="1" fill="#3451b2"/>
+<text x="118" y="312" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">Requester</text>
+<text x="118" y="330" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">dispatch software or a CAD bridge</text>
+<text x="340" y="309" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">the same messages, wherever the task manager runs:</text>
+<rect x="340" y="316" width="92.5" height="20" rx="4" fill="#d6d8ff"/>
+<text x="346" y="330" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">TASK_REQUEST</text>
+<rect x="439.5" y="316" width="85.8" height="20" rx="4" fill="#d6d8ff"/>
+<text x="445.5" y="330" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">TASK_STATUS</text>
+<rect x="532.3" y="316" width="139.5" height="20" rx="4" fill="#d6d8ff"/>
+<text x="538.3" y="330" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">TASK_MANAGER_STATUS</text>
+<rect x="678.8" y="316" width="99.2" height="20" rx="4" fill="#d6d8ff"/>
+<text x="684.8" y="330" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">TASK_ESTIMATE</text>
+<rect x="785" y="316" width="139.5" height="20" rx="4" fill="#d6d8ff"/>
+<text x="791" y="330" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">MAV_CMD_TASK_CANCEL</text>
+<path d="M24 520V362Q24 354 32 354H312Q320 354 320 362V520Z" fill="#f7f8ff"/>
+<rect x="164" y="456" width="22" height="48" rx="1" fill="#e8eaff"/>
+<rect x="190" y="434" width="30" height="70" rx="1" fill="#e8eaff"/>
+<rect x="224" y="464" width="18" height="40" rx="1" fill="#e8eaff"/>
+<rect x="254" y="448" width="22" height="56" rx="1" fill="#e8eaff"/>
+<path d="M213 385a5.5 5.5 0 0 1 7 -7a8 8 0 0 1 14 -3a6.5 6.5 0 0 1 11 5a4.5 4.5 0 0 1 2 5z" fill="#edeeff"/>
+<path d="M24 504H320V520H24Z" fill="#e4e5ea"/>
+<rect x="34" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="64" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="94" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="124" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="154" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="184" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="214" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="244" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="274" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="304" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="38" y="464" width="120" height="40" rx="1.5" fill="#e4e5ea" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="154.5" y="464.5" width="3" height="39" rx="1" fill="#d6d7db"/>
+<rect x="38.5" y="464.5" width="119" height="2.4" rx="1" fill="#cccccf"/>
+<rect x="38.5" y="501" width="119" height="2.5" rx="0.8" fill="#dadbdf"/>
+<rect x="44" y="472" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="54" y="472" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="64" y="472" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="74" y="472" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="84" y="472" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="94" y="472" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="104" y="472" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="114" y="472" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="124" y="472" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="134" y="472" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="144" y="472" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="44" y="483" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="54" y="483" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="64" y="483" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="74" y="483" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="84" y="483" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="94" y="483" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="104" y="483" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="114" y="483" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="124" y="483" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="134" y="483" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="144" y="483" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="44" y="494" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="54" y="494" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="64" y="494" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="74" y="494" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="84" y="494" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="94" y="494" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="104" y="494" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="114" y="494" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="124" y="494" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="134" y="494" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="144" y="494" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="64" y="440" width="68" height="24" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="68" y="444" width="60" height="16" rx="2" fill="#e9eaff"/>
+<rect x="83.2" y="457" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="110.4" y="457" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="72" y="456" width="52" height="2" rx="1" fill="#5672cd"/>
+<rect x="62" y="436" width="72" height="5" rx="2" fill="#ffffff" stroke="#3451b2" stroke-width="1.4"/>
+<rect x="67" y="437.3" width="62" height="1.1" rx="0.5" fill="#e9eaff"/>
+<path d="M98 436.4L98 440.6" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M281 504L287.5 442" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M299 504L292.5 442" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M281 504L297.4 488.5" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M299 504L282.6 488.5" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282.6 488.5L295.8 473" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M297.4 488.5L284.2 473" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284.2 473L294.1 457.5" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M295.8 473L285.9 457.5" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M285.9 457.5L292.5 442" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294.1 457.5L287.5 442" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 442L290 432" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="283" y="435" width="3.5" height="10" rx="1" fill="#ffffff" stroke="#67676c" stroke-width="1"/>
+<rect x="293.5" y="435" width="3.5" height="10" rx="1" fill="#ffffff" stroke="#67676c" stroke-width="1"/>
+<path d="M298.4 431.9A11 11 0 0 1 298.4 446.1" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M281.6 446.1A11 11 0 0 1 281.6 431.9" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M302.3 428.7A16 16 0 0 1 302.3 449.3" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M277.7 449.3A16 16 0 0 1 277.7 428.7" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 416L161 405.2" fill="none" stroke="#3451b2" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="178.7,411.4 162.8,404.3 162.5,405 178.4,412" fill="#5672cd"/>
+<path d="M188 416L215 405.2" fill="none" stroke="#3451b2" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="197.6,412 213.5,405 213.2,404.3 197.3,411.4" fill="#5672cd"/>
+<path d="M188 416L161 426.8" fill="none" stroke="#3451b2" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="178.4,418.9 162.5,425.9 162.8,426.6 178.7,419.6" fill="#5672cd"/>
+<path d="M188 416L215 426.8" fill="none" stroke="#3451b2" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="197.3,419.6 213.2,426.6 213.5,425.9 197.6,418.9" fill="#5672cd"/>
+<path d="M161 405.2L161 400.7" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="161" cy="400.7" rx="15.3" ry="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1.1"/>
+<ellipse cx="161" cy="400.7" rx="9.9" ry="2.4" fill="#f4f5ff"/>
+<polygon points="147.1,402.2 159.2,399.9 174.9,399.2 162.8,401.5" fill="#5672cd"/>
+<circle cx="161" cy="400.7" r="2.2" fill="#3451b2"/>
+<circle cx="160.5" cy="400.2" r="0.8" fill="#5672cd"/>
+<path d="M215 405.2L215 400.7" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="215" cy="400.7" rx="15.3" ry="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1.1"/>
+<ellipse cx="215" cy="400.7" rx="9.9" ry="2.4" fill="#f4f5ff"/>
+<polygon points="201.1,402.2 213.2,399.9 228.9,399.2 216.8,401.5" fill="#5672cd"/>
+<circle cx="215" cy="400.7" r="2.2" fill="#3451b2"/>
+<circle cx="214.5" cy="400.2" r="0.8" fill="#5672cd"/>
+<path d="M161 426.8L161 422.3" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="161" cy="422.3" rx="15.3" ry="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1.1"/>
+<ellipse cx="161" cy="422.3" rx="9.9" ry="2.4" fill="#f4f5ff"/>
+<polygon points="147.1,423.8 159.2,421.5 174.9,420.8 162.8,423.1" fill="#5672cd"/>
+<circle cx="161" cy="422.3" r="2.2" fill="#3451b2"/>
+<circle cx="160.5" cy="421.9" r="0.8" fill="#5672cd"/>
+<path d="M215 426.8L215 422.3" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="215" cy="422.3" rx="15.3" ry="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1.1"/>
+<ellipse cx="215" cy="422.3" rx="9.9" ry="2.4" fill="#f4f5ff"/>
+<polygon points="201.1,423.8 213.2,421.5 228.9,420.8 216.8,423.1" fill="#5672cd"/>
+<circle cx="215" cy="422.3" r="2.2" fill="#3451b2"/>
+<circle cx="214.5" cy="421.9" r="0.8" fill="#5672cd"/>
+<path d="M179.9 421.4L175.4 432.2" fill="none" stroke="#3451b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M178.6 432.2L172.2 432.2" fill="none" stroke="#3451b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M196.1 421.4L200.6 432.2" fill="none" stroke="#3451b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M197.4 432.2L203.8 432.2" fill="none" stroke="#3451b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M193.4 409.7L193.4 406.1" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="190.2" y="403.6" width="6.5" height="2.7" rx="1.4" fill="#5672cd" stroke="#3451b2" stroke-width="0.8"/>
+<rect x="175.4" y="408.8" width="25.2" height="13.5" rx="5.4" fill="#ff6600"/>
+<path d="M175.4 415.6H200.6V416.9A5.4 5.4 0 0 1 195.2 422.3H180.8A5.4 5.4 0 0 1 175.4 416.9Z" fill="#df5a00"/>
+<rect x="179.4" y="410.3" width="11.2" height="2.3" rx="1.2" fill="#ffa66b"/>
+<rect x="175.4" y="408.8" width="25.2" height="13.5" rx="5.4" fill="none" stroke="#c45000" stroke-width="1.1"/>
+<rect x="184.8" y="420.9" width="6.3" height="2.3" rx="0.9" fill="#3c3c43"/>
+<rect x="183.5" y="422.5" width="9" height="6.5" rx="2.3" fill="#3c3c43"/>
+<circle cx="188.7" cy="425.7" r="2.2" fill="#ffffff"/>
+<circle cx="188.7" cy="425.7" r="1.3" fill="#3451b2"/>
+<circle cx="188.2" cy="425.2" r="0.5" fill="#ffffff"/>
+<path d="M174 433L130 434" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="144" y="452" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">local link</text>
+<path d="M281 438C268 432 254 422 236 420" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah3a5ccc)"/>
+<path d="M89.4 393.1L176 414" fill="none" stroke="#3a5ccc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="176" cy="414" r="3" fill="#3a5ccc"/>
+<circle cx="68" cy="388" r="22" fill="#ffffff" stroke="#3a5ccc" stroke-width="2.2"/>
+<path d="M64 374L64 380" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 396L64 402" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 384L60 384" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 384L82 384" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.7 374L66.7 380" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.7 396L66.7 402" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 386.7L60 386.7" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 386.7L82 386.7" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69.3 374L69.3 380" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69.3 396L69.3 402" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 389.3L60 389.3" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 389.3L82 389.3" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 374L72 380" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 396L72 402" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 392L60 392" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 392L82 392" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="59" y="379" width="18" height="18" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="66" y="386" width="4" height="4" rx="2" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<circle cx="64" cy="384" r="1.6" fill="#3451b2"/>
+<path d="M290 342L290 354" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#ah3a5ccc)"/>
+<path d="M290 354L290 432" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="354" width="296" height="282" rx="8" fill="none" stroke="#e2e2e3" stroke-width="1"/>
+<path d="M332 520V362Q332 354 340 354H620Q628 354 628 362V520Z" fill="#f7f8ff"/>
+<rect x="482" y="458" width="20" height="46" rx="1" fill="#e8eaff"/>
+<rect x="516" y="438" width="26" height="66" rx="1" fill="#e8eaff"/>
+<rect x="558" y="468" width="18" height="36" rx="1" fill="#e8eaff"/>
+<path d="M541 381a5.5 5.5 0 0 1 7 -7a8 8 0 0 1 14 -3a6.5 6.5 0 0 1 11 5a4.5 4.5 0 0 1 2 5z" fill="#edeeff"/>
+<path d="M332 504H628V520H332Z" fill="#e4e5ea"/>
+<rect x="342" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="372" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="402" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="432" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="462" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="492" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="522" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="552" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="582" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="612" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="358" y="462" width="150" height="42" rx="1.5" fill="#e4e5ea" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="504.5" y="462.5" width="3" height="41" rx="1" fill="#d6d7db"/>
+<rect x="358.5" y="462.5" width="149" height="2.4" rx="1" fill="#cccccf"/>
+<rect x="358.5" y="501" width="149" height="2.5" rx="0.8" fill="#dadbdf"/>
+<rect x="364" y="470" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="374" y="470" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="384" y="470" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="394" y="470" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="404" y="470" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="414" y="470" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="424" y="470" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="434" y="470" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="444" y="470" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="454" y="470" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="464" y="470" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="474" y="470" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="484" y="470" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="494" y="470" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="364" y="481" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="374" y="481" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="384" y="481" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="394" y="481" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="404" y="481" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="414" y="481" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="424" y="481" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="434" y="481" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="444" y="481" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="454" y="481" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="464" y="481" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="474" y="481" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="484" y="481" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="494" y="481" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="364" y="492" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="374" y="492" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="384" y="492" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="394" y="492" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="404" y="492" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="414" y="492" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="424" y="492" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="434" y="492" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="444" y="492" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="454" y="492" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="464" y="492" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="474" y="492" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="484" y="492" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="494" y="492" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="394" y="428" width="86" height="34" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="398" y="432" width="78" height="26" rx="2" fill="#e9eaff"/>
+<rect x="399.5" y="427.1" width="75" height="5.4" rx="0" fill="#e9eaff"/>
+<rect x="418.6" y="455" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="453" y="455" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="402" y="454" width="70" height="2" rx="1" fill="#5672cd"/>
+<polygon points="394,428 398,428 385,413 381,415" fill="#ffffff" stroke="#3451b2" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="397.1,426.9 384.9,413.9 383.9,414.7 396.1,427.7" fill="#e9eaff"/>
+<circle cx="395.4" cy="428.3" r="1.3" fill="#3451b2"/>
+<polygon points="480,428 476,428 489,413 493,415" fill="#ffffff" stroke="#3451b2" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="477.9,427.7 490.1,414.7 489.1,413.9 476.9,426.9" fill="#e9eaff"/>
+<circle cx="478.6" cy="428.3" r="1.3" fill="#3451b2"/>
+<path d="M589 504L595.5 442" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M607 504L600.5 442" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M589 504L605.4 488.5" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M607 504L590.6 488.5" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M590.6 488.5L603.8 473" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M605.4 488.5L592.2 473" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M592.2 473L602.1 457.5" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M603.8 473L593.9 457.5" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M593.9 457.5L600.5 442" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M602.1 457.5L595.5 442" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M598 442L598 432" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="591" y="435" width="3.5" height="10" rx="1" fill="#ffffff" stroke="#67676c" stroke-width="1"/>
+<rect x="601.5" y="435" width="3.5" height="10" rx="1" fill="#ffffff" stroke="#67676c" stroke-width="1"/>
+<path d="M606.4 431.9A11 11 0 0 1 606.4 446.1" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M589.6 446.1A11 11 0 0 1 589.6 431.9" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M610.3 428.7A16 16 0 0 1 610.3 449.3" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M585.7 449.3A16 16 0 0 1 585.7 428.7" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 398L505.5 389" fill="none" stroke="#3451b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="520.2,394.1 507,388.3 506.7,388.8 520,394.7" fill="#5672cd"/>
+<path d="M528 398L550.5 389" fill="none" stroke="#3451b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="536,394.7 549.3,388.8 549,388.3 535.8,394.1" fill="#5672cd"/>
+<path d="M528 398L505.5 407" fill="none" stroke="#3451b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="520,400.4 506.7,406.3 507,406.8 520.2,401" fill="#5672cd"/>
+<path d="M528 398L550.5 407" fill="none" stroke="#3451b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="535.8,401 549,406.8 549.3,406.3 536,400.4" fill="#5672cd"/>
+<path d="M505.5 389L505.5 385.2" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="505.5" cy="385.2" rx="12.8" ry="3.4" fill="#e9eaff" stroke="#5672cd" stroke-width="0.9"/>
+<ellipse cx="505.5" cy="385.2" rx="8.2" ry="2" fill="#f4f5ff"/>
+<polygon points="493.9,386.5 504,384.6 517.1,384 507,385.9" fill="#5672cd"/>
+<circle cx="505.5" cy="385.2" r="1.9" fill="#3451b2"/>
+<circle cx="505.1" cy="384.9" r="0.7" fill="#5672cd"/>
+<path d="M550.5 389L550.5 385.2" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="550.5" cy="385.2" rx="12.8" ry="3.4" fill="#e9eaff" stroke="#5672cd" stroke-width="0.9"/>
+<ellipse cx="550.5" cy="385.2" rx="8.2" ry="2" fill="#f4f5ff"/>
+<polygon points="538.9,386.5 549,384.6 562.1,384 552,385.9" fill="#5672cd"/>
+<circle cx="550.5" cy="385.2" r="1.9" fill="#3451b2"/>
+<circle cx="550" cy="384.9" r="0.7" fill="#5672cd"/>
+<path d="M505.5 407L505.5 403.2" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="505.5" cy="403.2" rx="12.8" ry="3.4" fill="#e9eaff" stroke="#5672cd" stroke-width="0.9"/>
+<ellipse cx="505.5" cy="403.2" rx="8.2" ry="2" fill="#f4f5ff"/>
+<polygon points="493.9,404.5 504,402.6 517.1,402 507,403.9" fill="#5672cd"/>
+<circle cx="505.5" cy="403.2" r="1.9" fill="#3451b2"/>
+<circle cx="505.1" cy="402.9" r="0.7" fill="#5672cd"/>
+<path d="M550.5 407L550.5 403.2" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="550.5" cy="403.2" rx="12.8" ry="3.4" fill="#e9eaff" stroke="#5672cd" stroke-width="0.9"/>
+<ellipse cx="550.5" cy="403.2" rx="8.2" ry="2" fill="#f4f5ff"/>
+<polygon points="538.9,404.5 549,402.6 562.1,402 552,403.9" fill="#5672cd"/>
+<circle cx="550.5" cy="403.2" r="1.9" fill="#3451b2"/>
+<circle cx="550" cy="402.9" r="0.7" fill="#5672cd"/>
+<path d="M521.2 402.5L517.5 411.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M520.1 411.5L514.9 411.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M534.8 402.5L538.5 411.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M535.9 411.5L541.1 411.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M532.5 392.8L532.5 389.8" fill="none" stroke="#3451b2" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="529.8" y="387.6" width="5.4" height="2.2" rx="1.1" fill="#5672cd" stroke="#3451b2" stroke-width="0.7"/>
+<rect x="517.5" y="392" width="21" height="11.2" rx="4.5" fill="#ff6600"/>
+<path d="M517.5 397.6H538.5V398.8A4.5 4.5 0 0 1 534 403.2H522A4.5 4.5 0 0 1 517.5 398.8Z" fill="#df5a00"/>
+<rect x="520.9" y="393.3" width="9.4" height="2" rx="1" fill="#ffa66b"/>
+<rect x="517.5" y="392" width="21" height="11.2" rx="4.5" fill="none" stroke="#c45000" stroke-width="0.9"/>
+<rect x="525.4" y="402.1" width="5.2" height="2" rx="0.8" fill="#3c3c43"/>
+<rect x="524.2" y="403.4" width="7.5" height="5.4" rx="2" fill="#3c3c43"/>
+<circle cx="528.6" cy="406.1" r="1.8" fill="#ffffff"/>
+<circle cx="528.6" cy="406.1" r="1" fill="#3451b2"/>
+<circle cx="528.1" cy="405.6" r="0.4" fill="#ffffff"/>
+<path d="M482 420L510 414" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="436" y="406" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">local link</text>
+<path d="M589 438C558 444 518 448 486 446" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah3a5ccc)"/>
+<path d="M379.2 415.6L402 446" fill="none" stroke="#3a5ccc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="402" cy="446" r="3" fill="#3a5ccc"/>
+<circle cx="366" cy="398" r="22" fill="#ffffff" stroke="#3a5ccc" stroke-width="2.2"/>
+<path d="M362 384L362 390" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M362 406L362 412" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 394L358 394" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M374 394L380 394" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M364.7 384L364.7 390" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M364.7 406L364.7 412" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 396.7L358 396.7" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M374 396.7L380 396.7" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M367.3 384L367.3 390" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M367.3 406L367.3 412" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 399.3L358 399.3" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M374 399.3L380 399.3" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M370 384L370 390" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M370 406L370 412" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 402L358 402" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M374 402L380 402" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="357" y="389" width="18" height="18" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="364" y="396" width="4" height="4" rx="2" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<circle cx="362" cy="394" r="1.6" fill="#3451b2"/>
+<path d="M598 342L598 354" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#ah3a5ccc)"/>
+<path d="M598 354L598 432" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="332" y="354" width="296" height="282" rx="8" fill="none" stroke="#e2e2e3" stroke-width="1"/>
+<path d="M640 520V362Q640 354 648 354H928Q936 354 936 362V520Z" fill="#f7f8ff"/>
+<rect x="740" y="464" width="20" height="40" rx="1" fill="#e8eaff"/>
+<rect x="776" y="474" width="24" height="30" rx="1" fill="#e8eaff"/>
+<path d="M659.7 470.2a4.6 4.6 0 0 1 5.9 -5.9a6.7 6.7 0 0 1 11.8 -2.5a5.5 5.5 0 0 1 9.2 4.2a3.8 3.8 0 0 1 1.7 4.2z" fill="#edeeff"/>
+<path d="M640 504H936V520H640Z" fill="#e4e5ea"/>
+<rect x="650" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="680" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="710" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="740" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="770" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="800" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="830" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="860" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="890" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<rect x="920" y="511" width="13" height="2" rx="1" fill="#ffffff"/>
+<path d="M725.2 418a24.2 24.2 0 0 1 30.8 -30.8a35.2 35.2 0 0 1 61.6 -13.2a28.6 28.6 0 0 1 48.4 22a19.8 19.8 0 0 1 8.8 22z" fill="#ffffff" stroke="#67676c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="770" y="378" width="28" height="38" rx="3" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="774" y="382" width="20" height="8.3" rx="1.5" fill="#e9eaff"/>
+<circle cx="789" cy="386.2" r="1.6" fill="#18794e"/>
+<path d="M778 386.2L783 386.2" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="774" y="392.3" width="20" height="8.3" rx="1.5" fill="#e9eaff"/>
+<circle cx="789" cy="396.5" r="1.6" fill="#18794e"/>
+<path d="M778 396.5L783 396.5" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="774" y="402.7" width="20" height="8.3" rx="1.5" fill="#e9eaff"/>
+<circle cx="789" cy="406.8" r="1.6" fill="#18794e"/>
+<path d="M778 406.8L783 406.8" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="806" y="398" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">provider's</text>
+<text x="806" y="413" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">cloud</text>
+<path d="M749 504L755.5 450" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M767 504L760.5 450" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M749 504L765.4 490.5" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M767 504L750.6 490.5" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M750.6 490.5L763.8 477" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M765.4 490.5L752.2 477" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M752.2 477L762.1 463.5" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M763.8 477L753.9 463.5" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M753.9 463.5L760.5 450" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M762.1 463.5L755.5 450" fill="none" stroke="#67676c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M758 450L758 440" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="751" y="443" width="3.5" height="10" rx="1" fill="#ffffff" stroke="#67676c" stroke-width="1"/>
+<rect x="761.5" y="443" width="3.5" height="10" rx="1" fill="#ffffff" stroke="#67676c" stroke-width="1"/>
+<path d="M766.4 439.9A11 11 0 0 1 766.4 454.1" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M749.6 454.1A11 11 0 0 1 749.6 439.9" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770.3 436.7A16 16 0 0 1 770.3 457.3" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M745.7 457.3A16 16 0 0 1 745.7 436.7" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M760 418L760 440" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="650" y="474" width="82" height="30" rx="1.5" fill="#e4e5ea" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="728.5" y="474.5" width="3" height="29" rx="1" fill="#d6d7db"/>
+<rect x="650.5" y="474.5" width="81" height="2.4" rx="1" fill="#cccccf"/>
+<rect x="650.5" y="501" width="81" height="2.5" rx="0.8" fill="#dadbdf"/>
+<rect x="656" y="482" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="666" y="482" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="676" y="482" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="686" y="482" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="696" y="482" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="706" y="482" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="716" y="482" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="656" y="493" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="666" y="493" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="676" y="493" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="686" y="493" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="696" y="493" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="706" y="493" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="716" y="493" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="662" y="454" width="56" height="20" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="666" y="458" width="48" height="12" rx="2" fill="#e9eaff"/>
+<rect x="677.6" y="467" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="700" y="467" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="670" y="466" width="40" height="2" rx="1" fill="#5672cd"/>
+<rect x="660" y="450" width="60" height="5" rx="2" fill="#ffffff" stroke="#3451b2" stroke-width="1.4"/>
+<rect x="665" y="451.3" width="50" height="1.1" rx="0.5" fill="#e9eaff"/>
+<path d="M690 450.4L690 454.6" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="804" y="470" width="124" height="34" rx="1.5" fill="#e4e5ea" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="924.5" y="470.5" width="3" height="33" rx="1" fill="#d6d7db"/>
+<rect x="804.5" y="470.5" width="123" height="2.4" rx="1" fill="#cccccf"/>
+<rect x="804.5" y="501" width="123" height="2.5" rx="0.8" fill="#dadbdf"/>
+<rect x="810" y="478" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="820" y="478" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="830" y="478" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="840" y="478" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="850" y="478" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="860" y="478" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="870" y="478" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="880" y="478" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="890" y="478" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="900" y="478" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="910" y="478" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="810" y="489" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="820" y="489" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="830" y="489" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="840" y="489" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="850" y="489" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="860" y="489" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="870" y="489" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="880" y="489" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="890" y="489" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="900" y="489" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="910" y="489" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="816" y="450" width="46" height="20" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="820" y="454" width="38" height="12" rx="2" fill="#e9eaff"/>
+<rect x="828.6" y="463" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="847" y="463" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="824" y="462" width="30" height="2" rx="1" fill="#5672cd"/>
+<path d="M839 456.9L832.1 454.1" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M839 456.9L845.9 454.1" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M839 456.9L832.1 459.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M839 456.9L845.9 459.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M832.1 454.1L832.1 453" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="832.1" cy="453" rx="3.9" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="832.1" cy="453" r="0.8" fill="#3451b2"/>
+<path d="M845.9 454.1L845.9 453" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="845.9" cy="453" rx="3.9" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="845.9" cy="453" r="0.8" fill="#3451b2"/>
+<path d="M832.1 459.6L832.1 458.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="832.1" cy="458.5" rx="3.9" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="832.1" cy="458.5" r="0.8" fill="#3451b2"/>
+<path d="M845.9 459.6L845.9 458.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="845.9" cy="458.5" rx="3.9" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="845.9" cy="458.5" r="0.8" fill="#3451b2"/>
+<path d="M836.9 458.2L835.8 461" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M841.1 458.2L842.2 461" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="835.8" y="455" width="6.4" height="3.5" rx="1.4" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="837.9" y="458.2" width="2.3" height="1.6" rx="0.5" fill="#3c3c43"/>
+<circle cx="839" cy="459" r="0.5" fill="#ffffff"/>
+<rect x="814" y="446" width="50" height="5" rx="2" fill="#ffffff" stroke="#3451b2" stroke-width="1.4"/>
+<rect x="819" y="447.3" width="40" height="1.1" rx="0.5" fill="#e9eaff"/>
+<path d="M839 446.4L839 450.6" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="872" y="450" width="46" height="20" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="876" y="454" width="38" height="12" rx="2" fill="#e9eaff"/>
+<rect x="884.6" y="463" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="903" y="463" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="880" y="462" width="30" height="2" rx="1" fill="#5672cd"/>
+<path d="M895 456.9L888.1 454.1" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M895 456.9L901.9 454.1" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M895 456.9L888.1 459.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M895 456.9L901.9 459.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M888.1 454.1L888.1 453" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="888.1" cy="453" rx="3.9" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="888.1" cy="453" r="0.8" fill="#3451b2"/>
+<path d="M901.9 454.1L901.9 453" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="901.9" cy="453" rx="3.9" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="901.9" cy="453" r="0.8" fill="#3451b2"/>
+<path d="M888.1 459.6L888.1 458.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="888.1" cy="458.5" rx="3.9" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="888.1" cy="458.5" r="0.8" fill="#3451b2"/>
+<path d="M901.9 459.6L901.9 458.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="901.9" cy="458.5" rx="3.9" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="901.9" cy="458.5" r="0.8" fill="#3451b2"/>
+<path d="M892.9 458.2L891.8 461" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M897.1 458.2L898.2 461" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="891.8" y="455" width="6.4" height="3.5" rx="1.4" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="893.9" y="458.2" width="2.3" height="1.6" rx="0.5" fill="#3c3c43"/>
+<circle cx="895" cy="459" r="0.5" fill="#ffffff"/>
+<rect x="870" y="446" width="50" height="5" rx="2" fill="#ffffff" stroke="#3451b2" stroke-width="1.4"/>
+<rect x="875" y="447.3" width="40" height="1.1" rx="0.5" fill="#e9eaff"/>
+<path d="M895 446.4L895 450.6" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M686 402L668 394.8" fill="none" stroke="#3451b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="679.8,398.9 669.2,394.2 669,394.7 679.6,399.3" fill="#5672cd"/>
+<path d="M686 402L704 394.8" fill="none" stroke="#3451b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="692.4,399.3 703,394.7 702.8,394.2 692.2,398.9" fill="#5672cd"/>
+<path d="M686 402L668 409.2" fill="none" stroke="#3451b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="679.6,403.9 669,408.6 669.2,409.1 679.8,404.4" fill="#5672cd"/>
+<path d="M686 402L704 409.2" fill="none" stroke="#3451b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="692.2,404.4 702.8,409.1 703,408.6 692.4,403.9" fill="#5672cd"/>
+<path d="M668 394.8L668 391.8" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="668" cy="391.8" rx="10.2" ry="2.7" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<ellipse cx="668" cy="391.8" rx="6.6" ry="1.6" fill="#f4f5ff"/>
+<polygon points="658.7,392.8 666.8,391.3 677.3,390.8 669.2,392.3" fill="#5672cd"/>
+<circle cx="668" cy="391.8" r="1.5" fill="#3451b2"/>
+<circle cx="667.6" cy="391.5" r="0.5" fill="#5672cd"/>
+<path d="M704 394.8L704 391.8" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="704" cy="391.8" rx="10.2" ry="2.7" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<ellipse cx="704" cy="391.8" rx="6.6" ry="1.6" fill="#f4f5ff"/>
+<polygon points="694.7,392.8 702.8,391.3 713.3,390.8 705.2,392.3" fill="#5672cd"/>
+<circle cx="704" cy="391.8" r="1.5" fill="#3451b2"/>
+<circle cx="703.6" cy="391.5" r="0.5" fill="#5672cd"/>
+<path d="M668 409.2L668 406.2" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="668" cy="406.2" rx="10.2" ry="2.7" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<ellipse cx="668" cy="406.2" rx="6.6" ry="1.6" fill="#f4f5ff"/>
+<polygon points="658.7,407.2 666.8,405.7 677.3,405.2 669.2,406.7" fill="#5672cd"/>
+<circle cx="668" cy="406.2" r="1.5" fill="#3451b2"/>
+<circle cx="667.6" cy="405.9" r="0.5" fill="#5672cd"/>
+<path d="M704 409.2L704 406.2" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="704" cy="406.2" rx="10.2" ry="2.7" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<ellipse cx="704" cy="406.2" rx="6.6" ry="1.6" fill="#f4f5ff"/>
+<polygon points="694.7,407.2 702.8,405.7 713.3,405.2 705.2,406.7" fill="#5672cd"/>
+<circle cx="704" cy="406.2" r="1.5" fill="#3451b2"/>
+<circle cx="703.6" cy="405.9" r="0.5" fill="#5672cd"/>
+<path d="M680.6 405.6L677.6 412.8" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M679.7 412.8L675.5 412.8" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M691.4 405.6L694.4 412.8" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M692.3 412.8L696.5 412.8" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M689.6 397.8L689.6 395.4" fill="none" stroke="#3451b2" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="687.4" y="393.7" width="4.3" height="1.8" rx="0.9" fill="#5672cd" stroke="#3451b2" stroke-width="0.7"/>
+<rect x="677.6" y="397.2" width="16.8" height="9" rx="3.6" fill="#ff6600"/>
+<path d="M677.6 401.7H694.4V402.6A3.6 3.6 0 0 1 690.8 406.2H681.2A3.6 3.6 0 0 1 677.6 402.6Z" fill="#df5a00"/>
+<rect x="680.3" y="398.2" width="7.5" height="1.6" rx="0.8" fill="#ffa66b"/>
+<rect x="677.6" y="397.2" width="16.8" height="9" rx="3.6" fill="none" stroke="#c45000" stroke-width="0.8"/>
+<rect x="683.9" y="405.2" width="4.2" height="1.6" rx="0.6" fill="#3c3c43"/>
+<rect x="683" y="406.3" width="6" height="4.3" rx="1.6" fill="#3c3c43"/>
+<circle cx="686.5" cy="408.5" r="1.4" fill="#ffffff"/>
+<circle cx="686.5" cy="408.5" r="0.8" fill="#3451b2"/>
+<circle cx="686.1" cy="408.1" r="0.3" fill="#ffffff"/>
+<path d="M750 444Q728 412 706 412" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah3a5ccc)"/>
+<path d="M766 444Q798 412 839 442" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah3a5ccc)"/>
+<path d="M766 444Q848 412 895 442" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah3a5ccc)"/>
+<path d="M884.1 406L796 398" fill="none" stroke="#3a5ccc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="796" cy="398" r="3" fill="#3a5ccc"/>
+<circle cx="906" cy="408" r="22" fill="#ffffff" stroke="#3a5ccc" stroke-width="2.2"/>
+<path d="M902 394L902 400" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M902 416L902 422" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M892 404L898 404" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M914 404L920 404" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M904.7 394L904.7 400" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M904.7 416L904.7 422" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M892 406.7L898 406.7" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M914 406.7L920 406.7" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M907.3 394L907.3 400" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M907.3 416L907.3 422" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M892 409.3L898 409.3" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M914 409.3L920 409.3" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M910 394L910 400" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M910 416L910 422" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M892 412L898 412" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M914 412L920 412" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="897" y="399" width="18" height="18" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="904" y="406" width="4" height="4" rx="2" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<circle cx="902" cy="404" r="1.6" fill="#3451b2"/>
+<path d="M800 342L800 354" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#ah3a5ccc)"/>
+<path d="M800 354L800 374" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="640" y="354" width="296" height="282" rx="8" fill="none" stroke="#e2e2e3" stroke-width="1"/>
+<path d="M24 520V628Q24 636 32 636H312Q320 636 320 628V520Z" fill="#f6f6f7"/>
+<path d="M24 520L320 520" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="48" cy="541" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="48" y="545.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+<text x="66" y="546" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">On the vehicle side</text>
+<text x="38" y="567" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">flight controller or companion computer</text>
+<text x="38" y="588" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Flies the task with local modes and</text>
+<text x="38" y="605" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">commands, and keeps going if the</text>
+<text x="38" y="622" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">requester's link drops.</text>
+<path d="M332 520V628Q332 636 340 636H620Q628 636 628 628V520Z" fill="#f6f6f7"/>
+<path d="M332 520L628 520" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="356" cy="541" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="356" y="545.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
+<text x="374" y="546" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">On the dock controller</text>
+<text x="346" y="567" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">the computer that runs the dock</text>
+<text x="346" y="588" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Drives the dock directly and commands</text>
+<text x="346" y="605" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">the aircraft over the local link.</text>
+<path d="M640 520V628Q640 636 648 636H928Q936 636 936 628V520Z" fill="#f6f6f7"/>
+<path d="M640 520L936 520" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="664" cy="541" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="664" y="545.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">C</text>
+<text x="682" y="546" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">In a provider's gateway</text>
+<text x="654" y="567" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">a fleet service in the provider's cloud</text>
+<text x="654" y="588" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Accepts tasks for many aircraft and</text>
+<text x="654" y="605" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">assigns aircraft to each task:</text>
+<rect x="654" y="611" width="199.9" height="20" rx="4" fill="#eff0f3"/>
+<text x="660" y="625" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">TASK_MANAGER_CAP_FLAGS_FLEET</text>
+<rect x="24" y="646" width="604" height="68" rx="8" fill="#def5ed" stroke="#18794e" stroke-width="1.5"/>
+<circle cx="44" cy="667" r="9" fill="#18794e"/>
+<path d="M40 667.2L43.1 670.4L48.3 663.8" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="44" cy="693" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="44" y="697.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+<circle cx="66" cy="693" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="66" y="697.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
+<text x="88" y="671" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Acceptance, the deadline check, cancellation and recovery are local, and the</text>
+<text x="88" y="689" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">requester needs only occasional contact, which suits poor or intermittent links.</text>
+<rect x="640" y="646" width="296" height="68" rx="8" fill="#fcf4dc" stroke="#915930" stroke-width="1.5"/>
+<polygon points="660,657 668.5,671.5 651.5,671.5" fill="#915930" stroke="#915930" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M660 661.8L660 666.2" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="660" cy="668.9" r="1.1" fill="#ffffff"/>
+<circle cx="660" cy="693" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="660" y="697.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">C</text>
+<text x="680" y="664" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">The backhaul sits between manager and</text>
+<text x="680" y="679" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">aircraft. When it fails, the aircraft</text>
+<text x="680" y="694" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">continues on its last instruction under</text>
+<text x="680" y="709" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">its own failsafes.</text>
+<path d="M40 736L80 736" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="88" y="740.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">MAVLink link</text>
+<path d="M210 736L250 736" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="258" y="740.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">backhaul to the unit, for example cellular: it can drop</text>
+<circle cx="640" cy="736" r="10" fill="#ffffff" stroke="#3a5ccc" stroke-width="2"/>
+<rect x="634" y="730" width="12" height="12" rx="2" fill="#e9eaff" stroke="#3451b2" stroke-width="1.2"/>
+<text x="658" y="740.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">where the task manager runs</text>
+</svg>

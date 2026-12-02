@@ -1,0 +1,390 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="838" viewBox="0 0 960 838" role="img" aria-labelledby="identity-title identity-desc">
+<title id="identity-title">A task is identified by its key; its revision and fingerprint say which content is meant</title>
+<desc id="identity-desc">Two panels. The upper panel, headed by the MAVLink logo and titled What identifies a task, shows a TASK_REQUEST from the requester as it travels in a MAVLink 2 frame, a row of cells: start, length, incompat flags, compat flags, sequence, system ID, component ID, message ID 525, payload, checksum and signature. A gray bracket labeled MAVLink 2 header spans the cells from start to message ID 525, and within it an indigo bracket labeled sender: the requester spans system ID and component ID, which carry a key mark. The payload is enlarged into its fields, labeled 106 bytes, 28 fields, in wire order: latest_start_usec, task_id, fingerprint, required_features, preempt_task_id, group_id, latitude, longitude, altitude, target_radius, observation_altitude, standoff_distance, on_scene_duration, revision, flags, required_aircraft_caps, target_system, target_component, task_type, priority, origin, altitude_frame, recovery_system_id, aircraft_min, aircraft_max, launch_system_ids, group_size and reference. task_id carries a key mark, fingerprint a fingerprint mark and revision a mark of two pages; target_system and target_component have dashed outlines, which a key below the fields names the task manager's address. A bracket and an arrow take all the fields into a box, CRC-32, IEEE 802.3, with a fingerprint drawn in it, labeled the fingerprint, and a note says: The CRC covers all fields in wire order, before truncation, with fingerprint set to 0. Three cards explain the parts. Task key: a counter showing 00000042, and a key whose blade reads system ID, component ID and task ID; the requester picks the task ID, 1 to 16,777,215, and does not reuse it with a manager within record_retention after the task ended; group_id follows the same rules, and each task of a group keeps its own key. Revision: two pages, revision 1 behind revision 2; one version of a task's content: 1 for the first request; an update is a higher revision under the same key. Fingerprint: a large fingerprint; it identifies the content of a revision, and the manager treats it as opaque, stores it with the task and echoes it in TASK_STATUS. The lower panel, What a manager does with each request, is a table with the columns received; key, revision and fingerprint, each headed by its mark; manager action; and reply, TASK_STATUS. On the left, a box shows the request, an envelope with TASK_REQUEST, compared with (a magnifier) the manager's record (two pages of records), kept at least until the deadline, plus the clock's uncertainty, has passed, and for record_retention after the task ended. Arrows lead from the box to six rows, each starting with a drawing; a chip marked any means the value does not matter, and an equals sign means the same as in the record. Terminal task, a padlock, tagged takes precedence: the key of a terminal task (a padlock), any revision, any fingerprint; nothing, a task never restarts, and with the same revision and a different fingerprint the conflict event is still sent, marked with a bell; reply: the terminal one. New key, a page with a plus: key new, any revision, any fingerprint; validate and process (3.5); for the new task. Resend, an equals sign in a ring: the same key, revision and fingerprint; nothing (it is a resend); the current one. Conflict, two fingerprints, one of them red: the same key and revision, a different fingerprint (a red not-equal sign); nothing, conflicting content never changes a task, and a &quot;task request conflict&quot; event is sent, marked with a bell; the current one, whose fingerprint shows the conflict to the requester. Update, two pages and a pencil: the same key, a higher revision, any fingerprint; apply the update if the task is updatable (3.9); with the revision now in force. Lower revision, a page and a clock: the same key, a lower revision, any fingerprint; nothing; the current one. A note under the table: A reply is the report of every assignment of the task that has not ended or, when none remains, of its last assignment (3.4).</desc>
+<defs>
+<marker id="ah3451b2" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3451b2"/></marker>
+<marker id="ah67676c" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#67676c"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="959" height="837" rx="10" fill="#ffffff" stroke="#e2e2e3"/>
+<rect x="24" y="24" width="912" height="436" rx="8" fill="#f6f6f7" stroke="#e2e2e3" stroke-width="1"/>
+<image x="42" y="34" width="104.3" height="20" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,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"/>
+<text x="156.3" y="49.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">What identifies a task</text>
+<rect x="44" y="60" width="92.5" height="20" rx="4" fill="#ffffff"/>
+<text x="50" y="74" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">TASK_REQUEST</text>
+<text x="142.5" y="74" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c">from the requester, as it travels in a MAVLink 2 frame</text>
+<rect x="44" y="100" width="38" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="63" y="117" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" text-anchor="middle">start</text>
+<rect x="84" y="100" width="48" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="108" y="117" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" text-anchor="middle">length</text>
+<rect x="134" y="100" width="92" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="180" y="117" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" text-anchor="middle">incompat flags</text>
+<rect x="228" y="100" width="82" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="269" y="117" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" text-anchor="middle">compat flags</text>
+<rect x="312" y="100" width="64" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="344" y="117" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" text-anchor="middle">sequence</text>
+<rect x="378" y="100" width="92" height="26" rx="3" fill="#e9eaff" stroke="#3451b2" stroke-width="1.6"/>
+<circle cx="388.5" cy="113.5" r="3.6" fill="#e9eaff" stroke="#3451b2" stroke-width="1.6"/>
+<path d="M392 113.5L402 113.5" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M398 113.5L398 117.5" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M401 113.5L401 116.5" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="433" y="117" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3451b2" font-weight="600" text-anchor="middle">system ID</text>
+<rect x="472" y="100" width="116" height="26" rx="3" fill="#e9eaff" stroke="#3451b2" stroke-width="1.6"/>
+<circle cx="482.5" cy="113.5" r="3.6" fill="#e9eaff" stroke="#3451b2" stroke-width="1.6"/>
+<path d="M486 113.5L496 113.5" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M492 113.5L492 117.5" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M495 113.5L495 116.5" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="539" y="117" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3451b2" font-weight="600" text-anchor="middle">component ID</text>
+<rect x="590" y="100" width="100" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="640" y="117" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" text-anchor="middle">message ID 525</text>
+<rect x="692" y="100" width="100" height="26" rx="3" fill="#e9eaff" stroke="#3451b2" stroke-width="1"/>
+<text x="742" y="117" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3451b2" text-anchor="middle">payload</text>
+<rect x="794" y="100" width="66" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="827" y="117" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" text-anchor="middle">checksum</text>
+<rect x="862" y="100" width="62" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="893" y="117" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" text-anchor="middle">signature</text>
+<path d="M44 97V91H155" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M267 91H378V97" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M588 97V91H690" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M690 91L690 97" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="211" y="95" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="middle">MAVLink 2 header</text>
+<path d="M378 97V91H405" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M561 91H588V97" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="483" y="95.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#3451b2" font-weight="600" text-anchor="middle">sender: the requester</text>
+<polygon points="692,126 792,126 780,154 44,154" fill="#efeff7"/>
+<path d="M692 126L44 154" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<path d="M792 126L780 154" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="768" y="146" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="end">106 bytes, 28 fields, in wire order</text>
+<rect x="44" y="158" width="131.9" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="110" y="175" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">latest_start_usec</text>
+<rect x="178.9" y="158" width="83.3" height="26" rx="3" fill="#e9eaff" stroke="#3451b2" stroke-width="1.6"/>
+<text x="229.6" y="175" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600" text-anchor="middle">task_id</text>
+<circle cx="189.4" cy="171.5" r="3.6" fill="#e9eaff" stroke="#3451b2" stroke-width="1.6"/>
+<path d="M192.9 171.5L202.9 171.5" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M198.9 171.5L198.9 175.5" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M201.9 171.5L201.9 174.5" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="265.2" y="158" width="110.4" height="26" rx="3" fill="#e9eaff" stroke="#3451b2" stroke-width="1.6"/>
+<text x="329.4" y="175" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600" text-anchor="middle">fingerprint</text>
+<path d="M276.8 172.6A1.6 1.6 0 1 1 279.5 172.8" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275.2 172.7A3.2 3.2 0 1 1 281 173.4" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274.8 174.9A4.9 4.9 0 1 1 281.2 175.2" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M272.8 174.7A6.5 6.5 0 1 1 282.5 176.1" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M278.2 172.3L278.2 170" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="378.6" y="158" width="131.9" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="444.6" y="175" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">required_features</text>
+<rect x="513.5" y="158" width="118.4" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="572.7" y="175" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">preempt_task_id</text>
+<rect x="634.9" y="158" width="71" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="670.4" y="175" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">group_id</text>
+<rect x="709" y="158" width="71" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="744.5" y="175" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">latitude</text>
+<rect x="44" y="188" width="73.5" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="80.8" y="205" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">longitude</text>
+<rect x="120.5" y="188" width="67.1" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="154.1" y="205" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">altitude</text>
+<rect x="190.6" y="188" width="99.1" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="240.2" y="205" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">target_radius</text>
+<rect x="292.7" y="188" width="143.8" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="364.7" y="205" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">observation_altitude</text>
+<rect x="439.6" y="188" width="124.7" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="501.9" y="205" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">standoff_distance</text>
+<rect x="567.2" y="188" width="124.7" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="629.6" y="205" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">on_scene_duration</text>
+<rect x="694.9" y="188" width="85.1" height="26" rx="3" fill="#e9eaff" stroke="#3451b2" stroke-width="1.6"/>
+<text x="746.5" y="205" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600" text-anchor="middle">revision</text>
+<rect x="706.9" y="194" width="9" height="11" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.2"/>
+<rect x="702.9" y="197" width="9" height="11" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.2"/>
+<path d="M705.4 201L709.4 201" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M705.4 204L709.4 204" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="44" y="218" width="55.8" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="71.9" y="235" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">flags</text>
+<rect x="102.8" y="218" width="182.3" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="193.9" y="235" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">required_aircraft_caps</text>
+<rect x="288.1" y="218" width="115.3" height="26" rx="3" fill="#ffffff" stroke="#5672cd" stroke-width="1" stroke-dasharray="4 2"/>
+<text x="345.8" y="235" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">target_system</text>
+<rect x="406.4" y="218" width="137.7" height="26" rx="3" fill="#ffffff" stroke="#5672cd" stroke-width="1" stroke-dasharray="4 2"/>
+<text x="475.3" y="235" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">target_component</text>
+<rect x="547.1" y="218" width="85.6" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="589.9" y="235" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">task_type</text>
+<rect x="635.6" y="218" width="78.1" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="674.7" y="235" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">priority</text>
+<rect x="716.8" y="218" width="63.2" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="748.4" y="235" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">origin</text>
+<rect x="44" y="248" width="108.2" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="98.1" y="265" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">altitude_frame</text>
+<rect x="155.2" y="248" width="134.4" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="222.4" y="265" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">recovery_system_id</text>
+<rect x="292.6" y="248" width="95.1" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="340.2" y="265" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">aircraft_min</text>
+<rect x="390.7" y="248" width="95.1" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="438.2" y="265" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">aircraft_max</text>
+<rect x="488.8" y="248" width="127.9" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="552.7" y="265" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">launch_system_ids</text>
+<rect x="619.6" y="248" width="82" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="660.6" y="265" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">group_size</text>
+<rect x="704.6" y="248" width="75.4" height="26" rx="3" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="742.3" y="265" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3c3c43" text-anchor="middle">reference</text>
+<path d="M783 158h6V274h-6" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790 216L806.5 216" fill="none" stroke="#3451b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah3451b2)"/>
+<rect x="808" y="158" width="116" height="116" rx="6" fill="#ffffff" stroke="#3451b2" stroke-width="1.5"/>
+<text x="866" y="183" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#3451b2" font-weight="600" text-anchor="middle">CRC-32</text>
+<text x="866" y="200" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="middle">IEEE 802.3</text>
+<path d="M863.6 228.7A2.8 2.8 0 1 1 868.1 229.1" fill="none" stroke="#3451b2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.9 229A5.5 5.5 0 1 1 870.6 230" fill="none" stroke="#3451b2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.3 232.6A8.2 8.2 0 1 1 871.1 233.2" fill="none" stroke="#3451b2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M856.8 232.3A11 11 0 1 1 873.2 234.6" fill="none" stroke="#3451b2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M866 228.2L866 224.3" fill="none" stroke="#3451b2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="866" y="260" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#3451b2" font-weight="600" text-anchor="middle">the fingerprint</text>
+<rect x="44" y="282" width="24" height="14" rx="3" fill="#ffffff" stroke="#5672cd" stroke-width="1" stroke-dasharray="4 2"/>
+<text x="76" y="293" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#67676c">the task manager's address</text>
+<text x="788.8" y="293" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43" text-anchor="end">The CRC covers all fields in wire order, before truncation, with</text>
+<text x="793.8" y="293" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="12" fill="#3451b2">fingerprint</text>
+<text x="878.3" y="293" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">set to 0</text>
+<rect x="36" y="304" width="340" height="144" rx="8" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="382" y="304" width="268" height="144" rx="8" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="656" y="304" width="268" height="144" rx="8" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="50" y="325" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#3c3c43" font-weight="600">Task key</text>
+<rect x="250" y="312" width="112" height="22" rx="4" fill="#3c3c43"/>
+<rect x="254" y="315" width="11" height="16" rx="1.5" fill="#ffffff"/>
+<text x="259.5" y="327.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11.5" fill="#3c3c43" font-weight="600" text-anchor="middle">0</text>
+<rect x="267" y="315" width="11" height="16" rx="1.5" fill="#ffffff"/>
+<text x="272.5" y="327.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11.5" fill="#3c3c43" font-weight="600" text-anchor="middle">0</text>
+<rect x="280" y="315" width="11" height="16" rx="1.5" fill="#ffffff"/>
+<text x="285.5" y="327.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11.5" fill="#3c3c43" font-weight="600" text-anchor="middle">0</text>
+<rect x="293" y="315" width="11" height="16" rx="1.5" fill="#ffffff"/>
+<text x="298.5" y="327.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11.5" fill="#3c3c43" font-weight="600" text-anchor="middle">0</text>
+<rect x="306" y="315" width="11" height="16" rx="1.5" fill="#ffffff"/>
+<text x="311.5" y="327.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11.5" fill="#3c3c43" font-weight="600" text-anchor="middle">0</text>
+<rect x="319" y="315" width="11" height="16" rx="1.5" fill="#ffffff"/>
+<text x="324.5" y="327.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11.5" fill="#3c3c43" font-weight="600" text-anchor="middle">0</text>
+<rect x="332" y="315" width="11" height="16" rx="1.5" fill="#ffffff"/>
+<text x="337.5" y="327.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11.5" fill="#3c3c43" font-weight="600" text-anchor="middle">4</text>
+<rect x="345" y="315" width="11" height="16" rx="1.5" fill="#ffffff"/>
+<text x="350.5" y="327.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11.5" fill="#3c3c43" font-weight="600" text-anchor="middle">2</text>
+<circle cx="64" cy="348" r="15" fill="#e9eaff" stroke="#3451b2" stroke-width="2"/>
+<circle cx="59" cy="348" r="4.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.5"/>
+<rect x="97.1" y="356" width="7" height="5" rx="1" fill="#3451b2"/>
+<rect x="125.9" y="356" width="7" height="8" rx="1" fill="#3451b2"/>
+<rect x="79" y="338" width="72" height="20" rx="3" fill="#e9eaff" stroke="#3451b2" stroke-width="1.5"/>
+<text x="115" y="352" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#3451b2" font-weight="600" text-anchor="middle">system ID</text>
+<rect x="176.9" y="356" width="7" height="8" rx="1" fill="#3451b2"/>
+<rect x="216.1" y="356" width="7" height="5" rx="1" fill="#3451b2"/>
+<rect x="151" y="338" width="98" height="20" rx="3" fill="#e9eaff" stroke="#3451b2" stroke-width="1.5"/>
+<text x="200" y="352" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#3451b2" font-weight="600" text-anchor="middle">component ID</text>
+<rect x="262.9" y="356" width="7" height="5" rx="1" fill="#3451b2"/>
+<rect x="286.1" y="356" width="7" height="8" rx="1" fill="#3451b2"/>
+<rect x="249" y="338" width="58" height="20" rx="3" fill="#e9eaff" stroke="#3451b2" stroke-width="1.5"/>
+<text x="278" y="352" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#3451b2" font-weight="600" text-anchor="middle">task ID</text>
+<text x="50" y="380" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">The requester picks the task ID, 1 to 16,777,215,</text>
+<text x="50" y="394.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">and does not reuse it with a manager within</text>
+<text x="50" y="409" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="12" fill="#3451b2">record_retention</text>
+<text x="171" y="409" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">after the task ended.</text>
+<text x="50" y="423.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="12" fill="#3451b2">group_id</text>
+<text x="113" y="423.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">follows the same rules; each task of a</text>
+<text x="50" y="438" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">group keeps its own key.</text>
+<text x="396" y="325" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#3c3c43" font-weight="600">Revision</text>
+<rect x="396" y="348" width="72" height="42" rx="3" fill="#ffffff" stroke="#5672cd" stroke-width="1.4"/>
+<text x="402" y="363" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3451b2" font-weight="600">revision 1</text>
+<rect x="412" y="366" width="72" height="42" rx="3" fill="#e9eaff" stroke="#3451b2" stroke-width="1.4"/>
+<text x="418" y="381" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3451b2" font-weight="600">revision 2</text>
+<path d="M419 391L474 391" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M419 396.5L474 396.5" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M419 402L458 402" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="494" y="355" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">One version of a task's</text>
+<text x="494" y="370" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">content: 1 for the first</text>
+<text x="494" y="385" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">request; an update is a</text>
+<text x="494" y="400" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">higher revision under</text>
+<text x="494" y="415" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">the same key.</text>
+<text x="670" y="325" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#3c3c43" font-weight="600">Fingerprint</text>
+<path d="M696.4 395.1A4.2 4.2 0 1 1 703.2 395.7" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M692.2 395.5A8.3 8.3 0 1 1 707 397" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M691.3 401A12.5 12.5 0 1 1 707.7 401.9" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M686 400.6A16.7 16.7 0 1 1 710.9 404.1" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M690.2 409.4A20.8 20.8 0 1 1 709.1 409.7" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M682.3 408.2A25 25 0 1 1 710.6 413.2" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M700 395L700 386.2" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="740" y="355" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">Identifies the content of a</text>
+<text x="740" y="370" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">revision. The manager treats</text>
+<text x="740" y="385" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">it as opaque, stores it with</text>
+<text x="740" y="400" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">the task and echoes it in</text>
+<text x="740" y="415" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="12" fill="#3451b2">TASK_STATUS</text>
+<text x="820" y="415" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">.</text>
+<rect x="24" y="470" width="912" height="356" rx="8" fill="#f6f6f7" stroke="#e2e2e3" stroke-width="1"/>
+<text x="44" y="496" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">What a manager does with each request</text>
+<text x="256" y="534" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c">received</text>
+<circle cx="379.5" cy="510.5" r="3.6" fill="#f6f6f7" stroke="#3451b2" stroke-width="1.6"/>
+<path d="M383 510.5L393 510.5" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M389 510.5L389 514.5" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M392 510.5L392 513.5" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="384" y="534" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#67676c" text-anchor="middle">key</text>
+<rect x="435.5" y="503" width="9" height="11" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.2"/>
+<rect x="431.5" y="506" width="9" height="11" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.2"/>
+<path d="M434 510L438 510" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M434 513L438 513" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="438" y="534" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#67676c" text-anchor="middle">revision</text>
+<path d="M490.6 512.6A1.6 1.6 0 1 1 493.2 512.8" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 512.7A3.2 3.2 0 1 1 494.7 513.4" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M488.6 514.9A4.9 4.9 0 1 1 495 515.2" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M486.5 514.7A6.5 6.5 0 1 1 496.3 516.1" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M492 512.3L492 510" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="492" y="534" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#67676c" text-anchor="middle">fingerprint</text>
+<text x="526" y="534" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c">manager action</text>
+<text x="752" y="534" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c">reply</text>
+<rect x="786" y="520.5" width="82.5" height="19.5" rx="4" fill="#ffffff"/>
+<text x="792" y="534" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2">TASK_STATUS</text>
+<rect x="214" y="546" width="710" height="52" rx="6" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<path d="M226.8 570.9v-3.5a5.2 5.2 0 0 1 10.3 0v3.5" fill="none" stroke="#67676c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="224.5" y="570.9" width="14.9" height="11.5" rx="2" fill="#67676c"/>
+<circle cx="232" cy="576" r="1.7" fill="#ffffff"/>
+<text x="256" y="569.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" font-weight="600">Terminal task</text>
+<text x="256" y="584" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#67676c">takes precedence</text>
+<rect x="364" y="561" width="40" height="22" rx="5" fill="#ffffff" stroke="#67676c" stroke-width="1.3"/>
+<path d="M380.4 570.2v-3.5a3.6 3.6 0 0 1 7.2 0v3.5" fill="none" stroke="#67676c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="378.8" y="570.2" width="10.4" height="8" rx="2" fill="#67676c"/>
+<circle cx="384" cy="573.8" r="1.2" fill="#ffffff"/>
+<rect x="418" y="561" width="40" height="22" rx="5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="438" y="576" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#67676c" text-anchor="middle">any</text>
+<rect x="472" y="561" width="40" height="22" rx="5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="492" y="576" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#67676c" text-anchor="middle">any</text>
+<text x="526" y="562.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">Nothing: a task never restarts.</text>
+<text x="526" y="576.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">Same revision, different fingerprint:</text>
+<path d="M527.5 588.5c0 -4.5 1.9 -6.8 4.5 -6.8s4.5 2.2 4.5 6.8l1.5 2.2h-12z" fill="#fcf4dc" stroke="#915930" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="532" cy="592.3" r="1.4" fill="#915930"/>
+<path d="M532 581.8L532 580.3" fill="none" stroke="#915930" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="542" y="590.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">the conflict event is still sent</text>
+<text x="752" y="576.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">the terminal one</text>
+<rect x="214" y="602" width="710" height="30" rx="6" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="223" y="606" width="18" height="22" rx="2" fill="#ffffff" stroke="#3451b2" stroke-width="1.4"/>
+<path d="M227 612L235 612" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227 617L235 617" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227 622L235 622" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="239" cy="625" r="6" fill="#3451b2" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M236 625L242 625" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M239 622L239 628" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256" y="621.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" font-weight="600">New key</text>
+<rect x="364" y="606" width="40" height="22" rx="5" fill="#e9eaff" stroke="#3451b2" stroke-width="1.3"/>
+<text x="384" y="621" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#3451b2" font-weight="600" text-anchor="middle">new</text>
+<rect x="418" y="606" width="40" height="22" rx="5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="438" y="621" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#67676c" text-anchor="middle">any</text>
+<rect x="472" y="606" width="40" height="22" rx="5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="492" y="621" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#67676c" text-anchor="middle">any</text>
+<text x="526" y="621.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">Validate and process (3.5)</text>
+<text x="752" y="621.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">for the new task</text>
+<rect x="214" y="636" width="710" height="30" rx="6" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<circle cx="232" cy="651" r="10" fill="#ffffff" stroke="#67676c" stroke-width="1.6"/>
+<path d="M227.8 648.8L236.2 648.8" fill="none" stroke="#67676c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227.8 653.2L236.2 653.2" fill="none" stroke="#67676c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256" y="655.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" font-weight="600">Resend</text>
+<rect x="364" y="640" width="40" height="22" rx="5" fill="#ffffff" stroke="#67676c" stroke-width="1.3"/>
+<path d="M378 648L390 648" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M378 654L390 654" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="418" y="640" width="40" height="22" rx="5" fill="#ffffff" stroke="#67676c" stroke-width="1.3"/>
+<path d="M432 648L444 648" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M432 654L444 654" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="472" y="640" width="40" height="22" rx="5" fill="#ffffff" stroke="#67676c" stroke-width="1.3"/>
+<path d="M486 648L498 648" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M486 654L498 654" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="526" y="655.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">Nothing (it is a resend)</text>
+<text x="752" y="655.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">the current one</text>
+<rect x="214" y="670" width="710" height="52" rx="6" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<path d="M225.3 698A2 2 0 1 1 228.5 698.2" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M223.3 698.2A4 4 0 1 1 230.4 698.9" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222.8 700.8A6 6 0 1 1 230.7 701.2" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220.3 700.6A8 8 0 1 1 232.2 702.3" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227 697.6L227 694.8" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234.3 699A2 2 0 1 1 237.5 699.2" fill="none" stroke="#b8272c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232.3 699.2A4 4 0 1 1 239.4 699.9" fill="none" stroke="#b8272c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M231.8 701.8A6 6 0 1 1 239.7 702.2" fill="none" stroke="#b8272c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.3 701.6A8 8 0 1 1 241.2 703.3" fill="none" stroke="#b8272c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236 698.6L236 695.8" fill="none" stroke="#b8272c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256" y="700.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" font-weight="600">Conflict</text>
+<rect x="364" y="685" width="40" height="22" rx="5" fill="#ffffff" stroke="#67676c" stroke-width="1.3"/>
+<path d="M378 693L390 693" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M378 699L390 699" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="418" y="685" width="40" height="22" rx="5" fill="#ffffff" stroke="#67676c" stroke-width="1.3"/>
+<path d="M432 693L444 693" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M432 699L444 699" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="472" y="685" width="40" height="22" rx="5" fill="#fde4e8" stroke="#b8272c" stroke-width="1.3"/>
+<path d="M486 693L498 693" fill="none" stroke="#b8272c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M486 699L498 699" fill="none" stroke="#b8272c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M496 689L488 703" fill="none" stroke="#b8272c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="526" y="686.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">Nothing: conflicting content never</text>
+<text x="526" y="700.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">changes a task. Send a</text>
+<path d="M527.5 712.5c0 -4.5 1.9 -6.8 4.5 -6.8s4.5 2.2 4.5 6.8l1.5 2.2h-12z" fill="#fcf4dc" stroke="#915930" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="532" cy="716.3" r="1.4" fill="#915930"/>
+<path d="M532 705.8L532 704.3" fill="none" stroke="#915930" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="542" y="714.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">&quot;task request conflict&quot; event</text>
+<text x="752" y="686.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">the current one, whose</text>
+<text x="752" y="700.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">fingerprint shows the</text>
+<text x="752" y="714.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">conflict to the requester</text>
+<rect x="214" y="726" width="710" height="38" rx="6" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="221" y="734" width="14" height="18" rx="2" fill="#ffffff" stroke="#5672cd" stroke-width="1.2"/>
+<rect x="225" y="738" width="14" height="18" rx="2" fill="#e9eaff" stroke="#3451b2" stroke-width="1.3"/>
+<path d="M228 743L235 743" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 748L235 748" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="231,752 232.2,747.7 240.6,739.3 243.7,742.4 235.3,750.8" fill="#fcf4dc" stroke="#3451b2" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M232.2 747.7L235.3 750.8" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256" y="749.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" font-weight="600">Update</text>
+<rect x="364" y="734" width="40" height="22" rx="5" fill="#ffffff" stroke="#67676c" stroke-width="1.3"/>
+<path d="M378 742L390 742" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M378 748L390 748" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="418" y="734" width="40" height="22" rx="5" fill="#e9eaff" stroke="#3451b2" stroke-width="1.3"/>
+<text x="438" y="749" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#3451b2" font-weight="600" text-anchor="middle">higher</text>
+<rect x="472" y="734" width="40" height="22" rx="5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="492" y="749" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#67676c" text-anchor="middle">any</text>
+<text x="526" y="742.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">Apply the update if the task</text>
+<text x="526" y="756.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">is updatable (3.9)</text>
+<text x="752" y="742.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">with the revision</text>
+<text x="752" y="756.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">now in force</text>
+<rect x="214" y="768" width="710" height="30" rx="6" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="222" y="772" width="16" height="20" rx="2" fill="#ffffff" stroke="#67676c" stroke-width="1.3"/>
+<path d="M226 778L234 778" fill="none" stroke="#67676c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M226 782.5L234 782.5" fill="none" stroke="#67676c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M226 787L234 787" fill="none" stroke="#67676c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="236" cy="789" r="6.5" fill="#ffffff" stroke="#67676c" stroke-width="1.6"/>
+<path d="M236 789L236 785" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236 789L238.9 789.8" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="236" cy="789" r="1" fill="#67676c"/>
+<text x="256" y="787.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" font-weight="600">Lower revision</text>
+<rect x="364" y="772" width="40" height="22" rx="5" fill="#ffffff" stroke="#67676c" stroke-width="1.3"/>
+<path d="M378 780L390 780" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M378 786L390 786" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="418" y="772" width="40" height="22" rx="5" fill="#ffffff" stroke="#67676c" stroke-width="1.3"/>
+<text x="438" y="787" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#67676c" text-anchor="middle">lower</text>
+<rect x="472" y="772" width="40" height="22" rx="5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="492" y="787" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#67676c" text-anchor="middle">any</text>
+<text x="526" y="787.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">Nothing</text>
+<text x="752" y="787.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">the current one</text>
+<rect x="36" y="546" width="150" height="252" rx="8" fill="#ffffff" stroke="#5672cd" stroke-width="1.5"/>
+<rect x="89" y="556" width="44" height="28" rx="3" fill="#ffffff" stroke="#3451b2" stroke-width="1.5"/>
+<path d="M89 557l22 13l22 -13" fill="none" stroke="#3451b2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66.6" y="590" width="88.9" height="19.5" rx="4" fill="#eff0f3"/>
+<text x="72.6" y="603.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2">TASK_REQUEST</text>
+<circle cx="67" cy="630" r="7" fill="#ffffff" stroke="#3451b2" stroke-width="2"/>
+<path d="M62.5 628.8A4.6 4.6 0 0 1 65.4 625.7L65.8 626.7A3.5 3.5 0 0 0 63.6 629.1Z" fill="#f0f0ff"/>
+<path d="M71.9 634.9L78.2 641.2" fill="none" stroke="#3451b2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 638L77.6 640.6" fill="none" stroke="#3451b2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="85" y="634" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c">compared with</text>
+<rect x="102" y="650" width="26" height="34" rx="2" fill="#ffffff" stroke="#3451b2" stroke-width="1.4"/>
+<path d="M96 656H113L120 663V688Q120 690 118 690H96Q94 690 94 688V658Q94 656 96 656Z" fill="#ffffff" stroke="#3451b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M113 656V663H120" fill="#e9eaff" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99 665L109 665" fill="none" stroke="#3451b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99 671L115 671" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99 677L115 677" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99 683L109 683" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="111" y="708" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#3c3c43" font-weight="600" text-anchor="middle">the manager's record</text>
+<text x="111" y="724" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="middle">kept at least until the</text>
+<text x="111" y="737" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="middle">deadline, plus the clock's</text>
+<text x="111" y="750" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="middle">uncertainty, has passed,</text>
+<text x="111" y="763" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="middle">and for</text>
+<text x="111" y="776" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2" text-anchor="middle">record_retention</text>
+<text x="111" y="789" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="middle">after the task ended</text>
+<path d="M186 672L194 672" fill="none" stroke="#67676c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194 572L194 783" fill="none" stroke="#67676c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194 572L212.5 572" fill="none" stroke="#67676c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<path d="M194 617L212.5 617" fill="none" stroke="#67676c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<path d="M194 651L212.5 651" fill="none" stroke="#67676c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<path d="M194 696L212.5 696" fill="none" stroke="#67676c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<path d="M194 745L212.5 745" fill="none" stroke="#67676c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<path d="M194 783L212.5 783" fill="none" stroke="#67676c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<text x="44" y="818" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">A reply is the report of every assignment of the task that has not ended or, when none remains, of its last assignment (3.4).</text>
+</svg>

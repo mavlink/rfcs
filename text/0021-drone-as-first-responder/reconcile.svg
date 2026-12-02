@@ -1,0 +1,407 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="776" viewBox="0 0 960 776" role="img" aria-labelledby="reconcile-title reconcile-desc">
+<title id="reconcile-title">Finding out what happened after a lost reply</title>
+<desc id="reconcile-desc">A flow for a requester that sent TASK_REQUEST and has no TASK_STATUS, below a scene of the situation. In the scene, the requester's screen, titled Requester, shows key 43 marked possibly launched, with TASK_REQUEST sent and TASK_STATUS none yet. An arrow carries TASK_REQUEST to a dock with a weather mast on a rooftop. The TASK_STATUS reply from the dock is cut by a red cross, marked lost, and goes on only as a dotted line. Above the dock, the aircraft is drawn in dashed outline with a question mark, labeled possibly airborne. A banner reads: sent TASK_REQUEST, no TASK_STATUS yet; the task may have launched. Step 1: resend the same request, same key, revision and fingerprint; back off. A row of five envelopes with gaps that double and then stay the same shows that the wait doubles after each try, up to a ceiling. An arrow labeled status leads to follow its status, with a status report icon. When the link returns, step 2: ask for the status of the key, with a magnifier: MAV_CMD_REQUEST_MESSAGE for TASK_STATUS, task ID, requester system and component. An arrow labeled a status leads to follow it, in any state, terminal included. An arrow labeled no answer leads to the outcome unknown. TASK_STATE_NO_RECORD leads to step 3: settle it, with a red cancel sign: MAV_CMD_TASK_CANCEL with Only If Not Started. Its answers: MAV_RESULT_ACCEPTED for a newer key leads to never flew, never will; another unit may be sent, shown by a closed dock with its aircraft inside and a check. TASK_COMMAND_ERROR_ALREADY_STARTED leads to it became active; follow its status, shown by the aircraft. No answer, or an older key, leads to the outcome unknown. That red box reads: escalate to the remote pilot or the provider; treat as possibly airborne. It shows a person with a headset, with an arrow labeled escalate pointing up to them, and an open dock with the aircraft in dashed outline above it, labeled possibly airborne. An inset titled when the requester first sent the key defines newer and older keys on a time line: record_horizon_usec is marked on it and followed by an amber band labeled + both clocks' uncertainty; the line is red, older key, up to the end of the band, and green, newer key, after it, with an envelope on each part. Step 4, a red banner: never send the task to another unit as an automatic retry. Sending it to another unit while the first outcome is unknown is a new, deliberate decision that accepts that two aircraft may fly. Beside it, a dock whose aircraft is drawn dashed with a question mark, labeled outcome unknown, and a dashed arrow labeled automatic retry toward another unit's dock, struck through with a red cross.</desc>
+<defs>
+<marker id="ah18794e" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#18794e"/></marker>
+<marker id="ah3a5ccc" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3a5ccc"/></marker>
+<marker id="ah67676c" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#67676c"/></marker>
+<marker id="ahb8272c" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b8272c"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="959" height="775" rx="10" fill="#ffffff" stroke="#e2e2e3"/>
+<rect x="24" y="24" width="912" height="136" rx="8" fill="#f7f8ff" stroke="#e2e2e3" stroke-width="1"/>
+<rect x="566" y="92" width="22" height="60" rx="1" fill="#e8eaff"/>
+<rect x="594" y="68" width="30" height="84" rx="1" fill="#e8eaff"/>
+<rect x="630" y="104" width="18" height="48" rx="1" fill="#e8eaff"/>
+<rect x="676" y="82" width="26" height="70" rx="1" fill="#e8eaff"/>
+<rect x="888" y="86" width="20" height="66" rx="1" fill="#e8eaff"/>
+<rect x="912" y="108" width="18" height="44" rx="1" fill="#e8eaff"/>
+<path d="M899.7 48.2a4.6 4.6 0 0 1 5.9 -5.9a6.7 6.7 0 0 1 11.8 -2.5a5.5 5.5 0 0 1 9.2 4.2a3.8 3.8 0 0 1 1.7 4.2z" fill="#edeeff"/>
+<path d="M25 152H935V153Q935 159 929 159H31Q25 159 25 153Z" fill="#e4e5ea"/>
+<rect x="126" y="134" width="8" height="7" rx="1" fill="#3451b2"/>
+<rect x="102" y="141" width="56" height="4" rx="2" fill="#3451b2"/>
+<rect x="40" y="34" width="180" height="100" rx="5" fill="#ffffff" stroke="#3451b2" stroke-width="1.8"/>
+<rect x="45" y="39" width="170" height="90" rx="2" fill="#f6f6f7"/>
+<rect x="45" y="39" width="170" height="19" rx="2" fill="#e9eaff"/>
+<text x="52" y="52.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" font-weight="600">Requester</text>
+<circle cx="207" cy="48.5" r="2" fill="#5672cd"/>
+<circle cx="200" cy="48.5" r="2" fill="#5672cd"/>
+<circle cx="193" cy="48.5" r="2" fill="#5672cd"/>
+<text x="52" y="76" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43" font-weight="700">key 43</text>
+<rect x="98" y="63" width="112" height="18" rx="9" fill="#fcf4dc" stroke="#915930" stroke-width="1"/>
+<text x="154" y="76" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#915930" font-weight="600" text-anchor="middle">possibly launched</text>
+<rect x="52" y="86" width="88.9" height="19.5" rx="4" fill="#eff0f3"/>
+<text x="58" y="99.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2">TASK_REQUEST</text>
+<text x="146.9" y="99.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#3c3c43">sent</text>
+<rect x="52" y="108" width="82.5" height="19.5" rx="4" fill="#eff0f3"/>
+<text x="58" y="121.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2">TASK_STATUS</text>
+<text x="140.5" y="121.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#67676c">none yet</text>
+<rect x="750" y="116" width="120" height="36" rx="1.5" fill="#e4e5ea" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="866.5" y="116.5" width="3" height="35" rx="1" fill="#d6d7db"/>
+<rect x="750.5" y="116.5" width="119" height="2.4" rx="1" fill="#cccccf"/>
+<rect x="750.5" y="149" width="119" height="2.5" rx="0.8" fill="#dadbdf"/>
+<rect x="756" y="124" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="766" y="124" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="776" y="124" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="786" y="124" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="796" y="124" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="806" y="124" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="816" y="124" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="826" y="124" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="836" y="124" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="846" y="124" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="856" y="124" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="756" y="135" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="766" y="135" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="776" y="135" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="786" y="135" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="796" y="135" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="806" y="135" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="816" y="135" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="826" y="135" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="836" y="135" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="846" y="135" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="856" y="135" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="864" y="113.4" width="8" height="2.6" rx="1" fill="#67676c"/>
+<path d="M868 114.5L868 68" fill="none" stroke="#67676c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M862 78L873 78" fill="none" stroke="#67676c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="871.5,78 876.6,74.4 876.6,81.6" fill="#67676c"/>
+<polygon points="860.2,78 863.4,76.1 863.4,79.9" fill="#67676c"/>
+<rect x="863.8" y="93" width="8.4" height="2" rx="1" fill="#ffffff" stroke="#67676c" stroke-width="0.9"/>
+<rect x="863.8" y="96" width="8.4" height="2" rx="1" fill="#ffffff" stroke="#67676c" stroke-width="0.9"/>
+<rect x="863.8" y="99" width="8.4" height="2" rx="1" fill="#ffffff" stroke="#67676c" stroke-width="0.9"/>
+<path d="M861 68L875 68" fill="none" stroke="#67676c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="861" cy="68" r="2.2" fill="#67676c"/>
+<circle cx="875" cy="68" r="2.2" fill="#67676c"/>
+<circle cx="868" cy="68" r="1.4" fill="#67676c"/>
+<rect x="778" y="92" width="64" height="24" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="782" y="96" width="56" height="16" rx="2" fill="#e9eaff"/>
+<rect x="783.5" y="91.1" width="53" height="5.4" rx="0" fill="#e9eaff"/>
+<rect x="796" y="109" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="821.6" y="109" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="786" y="108" width="48" height="2" rx="1" fill="#5672cd"/>
+<polygon points="778,92 782,92 769,77 765,79" fill="#ffffff" stroke="#3451b2" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="781.1,90.9 768.9,77.9 767.9,78.7 780.1,91.7" fill="#e9eaff"/>
+<circle cx="779.4" cy="92.3" r="1.3" fill="#3451b2"/>
+<polygon points="842,92 838,92 851,77 855,79" fill="#ffffff" stroke="#3451b2" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="839.9,91.7 852.1,78.7 851.1,77.9 838.9,90.9" fill="#e9eaff"/>
+<circle cx="840.6" cy="92.3" r="1.3" fill="#3451b2"/>
+<path d="M812 58L792.2 50.1" fill="none" stroke="#5672cd" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M781 46.8a11.2 3 0 1 0 22.4 0a11.2 3 0 1 0 -22.4 0" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M812 58L831.8 50.1" fill="none" stroke="#5672cd" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M820.6 46.8a11.2 3 0 1 0 22.4 0a11.2 3 0 1 0 -22.4 0" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M812 58L792.2 65.9" fill="none" stroke="#5672cd" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M781 62.6a11.2 3 0 1 0 22.4 0a11.2 3 0 1 0 -22.4 0" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M812 58L831.8 65.9" fill="none" stroke="#5672cd" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M820.6 62.6a11.2 3 0 1 0 22.4 0a11.2 3 0 1 0 -22.4 0" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<rect x="802.8" y="52.7" width="18.5" height="9.9" rx="4" fill="#f7f8ff" stroke="#c45000" stroke-width="1.3" stroke-dasharray="3 2"/>
+<circle cx="831.8" cy="44.8" r="8" fill="#915930" stroke="#ffffff" stroke-width="1.5"/>
+<text x="831.8" y="49.2" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">?</text>
+<text x="766" y="62" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43" text-anchor="end">possibly airborne</text>
+<rect x="258" y="32" width="372" height="54" rx="8" fill="#fcf4dc" stroke="#915930" stroke-width="1.5"/>
+<text x="444" y="56" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#915930" font-weight="600" text-anchor="middle">Sent TASK_REQUEST, no TASK_STATUS yet</text>
+<text x="444" y="75" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" text-anchor="middle">the task may have launched</text>
+<path d="M232 106H744" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah3a5ccc)"/>
+<rect x="300" y="96" width="92.5" height="20" rx="4" fill="#eff0f3"/>
+<text x="306" y="110" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">TASK_REQUEST</text>
+<path d="M744 134H540" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M518 134H236" fill="none" stroke="#67676c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4"/>
+<path d="M516.5 129.5l3 3l-3 3l3 3" fill="none" stroke="#3a5ccc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M541.5 129.5l-3 3l3 3l-3 3" fill="none" stroke="#3a5ccc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="529" cy="134" r="7" fill="#ffffff" stroke="#b8272c" stroke-width="2"/>
+<path d="M525.9 130.8L532.1 137.2" fill="none" stroke="#b8272c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M525.9 137.2L532.1 130.8" fill="none" stroke="#b8272c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="529" y="121" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#b8272c" font-weight="700" text-anchor="middle">lost</text>
+<rect x="600" y="124" width="85.8" height="20" rx="4" fill="#eff0f3"/>
+<text x="606" y="138" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">TASK_STATUS</text>
+<path d="M480 160L480 184" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<rect x="296" y="184" width="368" height="94" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<text x="480" y="208" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600" text-anchor="middle">Resend the same request</text>
+<text x="480" y="227" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" text-anchor="middle">same key, revision and fingerprint; back off</text>
+<circle cx="314" cy="202" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="314" y="206.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<rect x="363.5" y="240" width="13" height="9" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.2"/>
+<path d="M364.3 241l5.7 4.3l5.7 -4.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="383.5" y="240" width="13" height="9" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.2"/>
+<path d="M384.3 241l5.7 4.3l5.7 -4.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M373 238Q380 232 387 238" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="423.5" y="240" width="13" height="9" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.2"/>
+<path d="M424.3 241l5.7 4.3l5.7 -4.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M393 238Q410 230 427 238" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="503.5" y="240" width="13" height="9" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.2"/>
+<path d="M504.3 241l5.7 4.3l5.7 -4.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M433 238Q470 226 507 238" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="583.5" y="240" width="13" height="9" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.2"/>
+<path d="M584.3 241l5.7 4.3l5.7 -4.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M513 238Q550 226 587 238" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="268" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c" text-anchor="middle">the wait doubles after each try, up to a ceiling</text>
+<path d="M664 231H728" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<text x="696" y="223" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="middle">status</text>
+<rect x="728" y="203" width="208" height="56" rx="8" fill="#def5ed" stroke="#18794e" stroke-width="1.5"/>
+<rect x="742" y="217" width="22" height="27" rx="3" fill="#ffffff" stroke="#3451b2" stroke-width="1.4"/>
+<rect x="745.5" y="220.5" width="15" height="5" rx="1" fill="#5672cd"/>
+<path d="M747 230L759 230" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M747 234.5L759 234.5" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M747 239L754 239" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="763" cy="241" r="6.5" fill="#18794e"/>
+<path d="M760.1 241.1L762.4 243.5L766.1 238.7" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="776" y="236" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#18794e" font-weight="600">Follow its status</text>
+<path d="M480 278L480 304" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<text x="490" y="296" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#67676c">link returns</text>
+<rect x="296" y="304" width="368" height="92" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<text x="480" y="328" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600" text-anchor="middle">Ask for the status of the key</text>
+<circle cx="314" cy="322" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="314" y="326.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<circle cx="322" cy="356" r="8" fill="#ffffff" stroke="#3451b2" stroke-width="2"/>
+<path d="M317 354.7A5.2 5.2 0 0 1 320.2 351.1L320.6 352.2A4.1 4.1 0 0 0 318 354.9Z" fill="#f0f0ff"/>
+<path d="M327.6 361.6L334.8 368.8" fill="none" stroke="#3451b2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M331.2 365.2L334.2 368.2" fill="none" stroke="#3451b2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="338.9" y="336" width="166.3" height="20" rx="4" fill="#d6d8ff"/>
+<text x="344.9" y="350" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">MAV_CMD_REQUEST_MESSAGE</text>
+<text x="520.3" y="350" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" text-anchor="middle">for</text>
+<rect x="535.3" y="336" width="85.8" height="20" rx="4" fill="#d6d8ff"/>
+<text x="541.3" y="350" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">TASK_STATUS</text>
+<text x="480" y="382" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" text-anchor="middle">task ID, requester system and component</text>
+<path d="M296 350H232" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<text x="264" y="342" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="middle">a status</text>
+<rect x="24" y="318" width="212" height="64" rx="8" fill="#def5ed" stroke="#18794e" stroke-width="1.5"/>
+<rect x="38" y="336" width="22" height="27" rx="3" fill="#ffffff" stroke="#3451b2" stroke-width="1.4"/>
+<rect x="41.5" y="339.5" width="15" height="5" rx="1" fill="#5672cd"/>
+<path d="M43 349L55 349" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43 353.5L55 353.5" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43 358L50 358" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="59" cy="360" r="6.5" fill="#18794e"/>
+<path d="M56.1 360.1L58.4 362.5L62.1 357.7" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="338" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#18794e" font-weight="600">Follow it</text>
+<text x="72" y="357" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">in any state,</text>
+<text x="72" y="374" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">terminal included</text>
+<path d="M664 350H832V430" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<text x="822" y="342" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="end">no answer</text>
+<path d="M480 396L480 438" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<rect x="406.9" y="407" width="146.2" height="20" rx="4" fill="#eff0f3"/>
+<text x="412.9" y="421" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">TASK_STATE_NO_RECORD</text>
+<rect x="340" y="438" width="280" height="84" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<text x="480" y="462" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600" text-anchor="middle">Settle it</text>
+<rect x="410.3" y="474" width="139.5" height="20" rx="4" fill="#d6d8ff"/>
+<text x="416.3" y="488" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">MAV_CMD_TASK_CANCEL</text>
+<circle cx="358" cy="456" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="358" y="460.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<circle cx="366" cy="490" r="9" fill="#ffffff" stroke="#b8272c" stroke-width="2"/>
+<path d="M361.9 485.9L370.1 494.1" fill="none" stroke="#b8272c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M361.9 494.1L370.1 485.9" fill="none" stroke="#b8272c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="512" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" text-anchor="middle">with Only If Not Started</text>
+<path d="M620 480H728" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<text x="674" y="456" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="middle">no answer,</text>
+<text x="674" y="471" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="middle">older key</text>
+<path d="M362 522V534H128V590" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<rect x="162.3" y="524" width="139.5" height="20" rx="4" fill="#eff0f3"/>
+<text x="168.3" y="538" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">MAV_RESULT_ACCEPTED</text>
+<text x="138" y="562" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c">newer key</text>
+<path d="M480 522L480 590" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<rect x="359.9" y="546" width="240.1" height="20" rx="4" fill="#eff0f3"/>
+<text x="365.9" y="560" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">TASK_COMMAND_ERROR_ALREADY_STARTED</text>
+<rect x="24" y="590" width="316" height="62" rx="8" fill="#def5ed" stroke="#18794e" stroke-width="1.5"/>
+<rect x="40" y="616" width="44" height="18" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="44" y="620" width="36" height="10" rx="2" fill="#e9eaff"/>
+<rect x="52" y="627" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="69.6" y="627" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="48" y="626" width="28" height="2" rx="1" fill="#5672cd"/>
+<path d="M62 621L55.4 618.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 621L68.6 618.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 621L55.4 623.7" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 621L68.6 623.7" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55.4 618.4L55.4 617.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="55.4" cy="617.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="55.4" cy="617.3" r="0.8" fill="#3451b2"/>
+<path d="M68.6 618.4L68.6 617.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="68.6" cy="617.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="68.6" cy="617.3" r="0.8" fill="#3451b2"/>
+<path d="M55.4 623.7L55.4 622.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="55.4" cy="622.6" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="55.4" cy="622.6" r="0.8" fill="#3451b2"/>
+<path d="M68.6 623.7L68.6 622.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="68.6" cy="622.6" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="68.6" cy="622.6" r="0.8" fill="#3451b2"/>
+<path d="M60 622.4L58.9 625" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 622.4L65.1 625" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="58.9" y="619.3" width="6.2" height="3.3" rx="1.3" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="60.9" y="622.4" width="2.2" height="1.5" rx="0.4" fill="#3c3c43"/>
+<circle cx="62" cy="623.1" r="0.4" fill="#ffffff"/>
+<rect x="38" y="612" width="48" height="5" rx="2" fill="#ffffff" stroke="#3451b2" stroke-width="1.4"/>
+<rect x="43" y="613.3" width="38" height="1.1" rx="0.5" fill="#e9eaff"/>
+<path d="M62 612.4L62 616.6" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82" cy="609" r="7" fill="#18794e"/>
+<path d="M78.8 609.1L81.3 611.7L85.4 606.5" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98" y="617.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#18794e" font-weight="600">Never flew, never will</text>
+<text x="98" y="636.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">another unit may be sent</text>
+<rect x="372" y="590" width="216" height="62" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<path d="M404 618L389 612" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="398.8,615.4 390,611.5 389.8,611.9 398.7,615.8" fill="#5672cd"/>
+<path d="M404 618L419 612" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="409.3,615.8 418.2,611.9 418,611.5 409.2,615.4" fill="#5672cd"/>
+<path d="M404 618L389 624" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="398.7,619.6 389.8,623.5 390,623.9 398.8,620" fill="#5672cd"/>
+<path d="M404 618L419 624" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="409.2,620 418,623.9 418.2,623.5 409.3,619.6" fill="#5672cd"/>
+<path d="M389 612L389 609.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="389" cy="609.5" rx="8.5" ry="2.2" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<ellipse cx="389" cy="609.5" rx="5.5" ry="1.4" fill="#f4f5ff"/>
+<polygon points="381.2,610.4 388,609 396.8,608.6 390,610" fill="#5672cd"/>
+<circle cx="389" cy="609.5" r="1.2" fill="#3451b2"/>
+<circle cx="388.7" cy="609.2" r="0.5" fill="#5672cd"/>
+<path d="M419 612L419 609.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="419" cy="609.5" rx="8.5" ry="2.2" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<ellipse cx="419" cy="609.5" rx="5.5" ry="1.4" fill="#f4f5ff"/>
+<polygon points="411.2,610.4 418,609 426.8,608.6 420,610" fill="#5672cd"/>
+<circle cx="419" cy="609.5" r="1.2" fill="#3451b2"/>
+<circle cx="418.7" cy="609.2" r="0.5" fill="#5672cd"/>
+<path d="M389 624L389 621.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="389" cy="621.5" rx="8.5" ry="2.2" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<ellipse cx="389" cy="621.5" rx="5.5" ry="1.4" fill="#f4f5ff"/>
+<polygon points="381.2,622.4 388,621 396.8,620.6 390,622" fill="#5672cd"/>
+<circle cx="389" cy="621.5" r="1.2" fill="#3451b2"/>
+<circle cx="388.7" cy="621.2" r="0.5" fill="#5672cd"/>
+<path d="M419 624L419 621.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="419" cy="621.5" rx="8.5" ry="2.2" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<ellipse cx="419" cy="621.5" rx="5.5" ry="1.4" fill="#f4f5ff"/>
+<polygon points="411.2,622.4 418,621 426.8,620.6 420,622" fill="#5672cd"/>
+<circle cx="419" cy="621.5" r="1.2" fill="#3451b2"/>
+<circle cx="418.7" cy="621.2" r="0.5" fill="#5672cd"/>
+<path d="M399.5 621L397 627" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M398.8 627L395.2 627" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M408.5 621L411 627" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M409.2 627L412.8 627" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M407 614.5L407 612.5" fill="none" stroke="#3451b2" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="405.2" y="611.1" width="3.6" height="1.5" rx="0.8" fill="#5672cd" stroke="#3451b2" stroke-width="0.7"/>
+<rect x="397" y="614" width="14" height="7.5" rx="3" fill="#ff6600"/>
+<path d="M397 617.8H411V618.5A3 3 0 0 1 408 621.5H400A3 3 0 0 1 397 618.5Z" fill="#df5a00"/>
+<rect x="399.2" y="614.9" width="6.2" height="1.3" rx="0.7" fill="#ffa66b"/>
+<rect x="397" y="614" width="14" height="7.5" rx="3" fill="none" stroke="#c45000" stroke-width="0.8"/>
+<rect x="402.2" y="620.7" width="3.5" height="1.3" rx="0.5" fill="#3c3c43"/>
+<rect x="401.5" y="621.6" width="5" height="3.6" rx="1.3" fill="#3c3c43"/>
+<circle cx="404.4" cy="623.4" r="1.2" fill="#ffffff"/>
+<circle cx="404.4" cy="623.4" r="0.7" fill="#3451b2"/>
+<circle cx="404.1" cy="623.1" r="0.3" fill="#ffffff"/>
+<text x="438" y="617.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#3c3c43" font-weight="600">It became active</text>
+<text x="438" y="636.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">follow its status</text>
+<rect x="728" y="430" width="208" height="222" rx="8" fill="#fde4e8" stroke="#b8272c" stroke-width="1.5"/>
+<text x="832" y="455" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#b8272c" font-weight="600" text-anchor="middle">Outcome unknown</text>
+<text x="832" y="475" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" text-anchor="middle">escalate to the remote pilot</text>
+<text x="832" y="492" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" text-anchor="middle">or the provider; treat as</text>
+<text x="832" y="509" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43" text-anchor="middle">possibly airborne</text>
+<path d="M757 579.6v-6.9a8 8 0 0 1 8 -8h13.8a8 8 0 0 1 8 8v6.9z" fill="#e9eaff" stroke="#3451b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="772" cy="552" r="7.5" fill="#e9eaff" stroke="#3451b2" stroke-width="1.4"/>
+<path d="M763.3 552.6a8.7 8.7 0 0 1 17.5 0" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="761" y="550.3" width="4.1" height="6.9" rx="1.4" fill="#3451b2"/>
+<rect x="778.9" y="550.3" width="4.1" height="6.9" rx="1.4" fill="#3451b2"/>
+<path d="M762.8 557.2q0.6 4.8 6.9 5.3" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M772 600V588" fill="none" stroke="#b8272c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ahb8272c)"/>
+<text x="772" y="622" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#b8272c" font-weight="600" text-anchor="middle">escalate</text>
+<rect x="840" y="614" width="74" height="5" rx="1" fill="#e4e5ea" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="852" y="594" width="50" height="20" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="856" y="598" width="42" height="12" rx="2" fill="#e9eaff"/>
+<rect x="857.5" y="593.1" width="39" height="5.4" rx="0" fill="#e9eaff"/>
+<rect x="865.8" y="607" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="885.8" y="607" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="860" y="606" width="34" height="2" rx="1" fill="#5672cd"/>
+<polygon points="852,594 856,594 843,579 839,581" fill="#ffffff" stroke="#3451b2" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="855.1,592.9 842.9,579.9 841.9,580.7 854.1,593.7" fill="#e9eaff"/>
+<circle cx="853.4" cy="594.3" r="1.3" fill="#3451b2"/>
+<polygon points="902,594 898,594 911,579 915,581" fill="#ffffff" stroke="#3451b2" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="899.9,593.7 912.1,580.7 911.1,579.9 898.9,592.9" fill="#e9eaff"/>
+<circle cx="900.6" cy="594.3" r="1.3" fill="#3451b2"/>
+<path d="M877 558L862 552" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M853.5 549.5a8.5 2.2 0 1 0 17 0a8.5 2.2 0 1 0 -17 0" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M877 558L892 552" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M883.5 549.5a8.5 2.2 0 1 0 17 0a8.5 2.2 0 1 0 -17 0" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M877 558L862 564" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M853.5 561.5a8.5 2.2 0 1 0 17 0a8.5 2.2 0 1 0 -17 0" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M877 558L892 564" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M883.5 561.5a8.5 2.2 0 1 0 17 0a8.5 2.2 0 1 0 -17 0" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<rect x="870" y="554" width="14" height="7.5" rx="3" fill="#fde4e8" stroke="#c45000" stroke-width="1.3" stroke-dasharray="3 2"/>
+<circle cx="892" cy="548" r="8" fill="#915930" stroke="#ffffff" stroke-width="1.5"/>
+<text x="892" y="552.4" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">?</text>
+<text x="877" y="640" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" text-anchor="middle">possibly airborne</text>
+<rect x="24" y="404" width="292" height="106" rx="8" fill="#ffffff" stroke="#c2c2c4" stroke-width="1"/>
+<text x="36" y="422" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43" font-weight="600">When the requester first sent the key</text>
+<rect x="76.3" y="429" width="139.5" height="20" rx="4" fill="#eff0f3"/>
+<text x="82.3" y="443" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">record_horizon_usec</text>
+<rect x="146" y="448" width="34" height="16" rx="2" fill="#f8e5ab"/>
+<path d="M40 456H180" fill="none" stroke="#b8272c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 456H302" fill="none" stroke="#18794e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah18794e)"/>
+<path d="M146 450L146 466" fill="none" stroke="#3451b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 448L180 464" fill="none" stroke="#915930" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="58" y="437" width="13" height="9" rx="1.5" fill="#ffffff" stroke="#b8272c" stroke-width="1.2"/>
+<path d="M58.8 438l5.7 4.3l5.7 -4.3" fill="none" stroke="#b8272c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="254" y="437" width="13" height="9" rx="1.5" fill="#ffffff" stroke="#18794e" stroke-width="1.2"/>
+<path d="M254.8 438l5.7 4.3l5.7 -4.3" fill="none" stroke="#18794e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="479" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#b8272c" font-weight="600">older key</text>
+<text x="163" y="496" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#67676c" text-anchor="middle">+ both clocks' uncertainty</text>
+<text x="302" y="479" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#18794e" font-weight="600" text-anchor="end">newer key</text>
+<rect x="24" y="670" width="912" height="86" rx="8" fill="#fde4e8" stroke="#b8272c" stroke-width="1"/>
+<circle cx="46" cy="692" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="46" y="696.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">4</text>
+<text x="66" y="697" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#b8272c" font-weight="600">Never send the task to another unit as an automatic retry</text>
+<text x="66" y="718" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Sending it to another unit while the first outcome is unknown is a new,</text>
+<text x="66" y="735" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">deliberate decision that accepts that two aircraft may fly.</text>
+<rect x="668" y="730" width="72" height="4" rx="1" fill="#e4e5ea" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="680" y="712" width="48" height="18" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="684" y="716" width="40" height="10" rx="2" fill="#e9eaff"/>
+<rect x="685.5" y="711.1" width="37" height="5.4" rx="0" fill="#e9eaff"/>
+<rect x="693.2" y="723" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="712.4" y="723" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="688" y="722" width="32" height="2" rx="1" fill="#5672cd"/>
+<polygon points="680,712 684,712 671,697 667,699" fill="#ffffff" stroke="#3451b2" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="683.1,710.9 670.9,697.9 669.9,698.7 682.1,711.7" fill="#e9eaff"/>
+<circle cx="681.4" cy="712.3" r="1.3" fill="#3451b2"/>
+<polygon points="728,712 724,712 737,697 741,699" fill="#ffffff" stroke="#3451b2" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="725.9,711.7 738.1,698.7 737.1,697.9 724.9,710.9" fill="#e9eaff"/>
+<circle cx="726.6" cy="712.3" r="1.3" fill="#3451b2"/>
+<path d="M704 692L691.4 687" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M684.3 684.9a7.1 1.9 0 1 0 14.3 0a7.1 1.9 0 1 0 -14.3 0" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M704 692L716.6 687" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M709.5 684.9a7.1 1.9 0 1 0 14.3 0a7.1 1.9 0 1 0 -14.3 0" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M704 692L691.4 697" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M684.3 694.9a7.1 1.9 0 1 0 14.3 0a7.1 1.9 0 1 0 -14.3 0" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M704 692L716.6 697" fill="none" stroke="#5672cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<path d="M709.5 694.9a7.1 1.9 0 1 0 14.3 0a7.1 1.9 0 1 0 -14.3 0" fill="none" stroke="#5672cd" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
+<rect x="698.1" y="688.6" width="11.8" height="6.3" rx="2.5" fill="#fde4e8" stroke="#c45000" stroke-width="1.3" stroke-dasharray="3 2"/>
+<circle cx="716.6" cy="683.6" r="8" fill="#915930" stroke="#ffffff" stroke-width="1.5"/>
+<text x="716.6" y="688" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">?</text>
+<rect x="840" y="730" width="72" height="4" rx="1" fill="#e4e5ea" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="852" y="712" width="48" height="18" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="856" y="716" width="40" height="10" rx="2" fill="#e9eaff"/>
+<rect x="865.2" y="723" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="884.4" y="723" width="2.4" height="3" rx="0.6" fill="#5672cd"/>
+<rect x="860" y="722" width="32" height="2" rx="1" fill="#5672cd"/>
+<path d="M876 716.7L868.8 713.8" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M876 716.7L883.2 713.8" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M876 716.7L868.8 719.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M876 716.7L883.2 719.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M868.8 713.8L868.8 712.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="868.8" cy="712.6" rx="4.1" ry="1.1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="868.8" cy="712.6" r="0.8" fill="#3451b2"/>
+<path d="M883.2 713.8L883.2 712.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="883.2" cy="712.6" rx="4.1" ry="1.1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="883.2" cy="712.6" r="0.8" fill="#3451b2"/>
+<path d="M868.8 719.6L868.8 718.4" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="868.8" cy="718.4" rx="4.1" ry="1.1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="868.8" cy="718.4" r="0.8" fill="#3451b2"/>
+<path d="M883.2 719.6L883.2 718.4" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="883.2" cy="718.4" rx="4.1" ry="1.1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="883.2" cy="718.4" r="0.8" fill="#3451b2"/>
+<path d="M873.8 718.1L872.6 721" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M878.2 718.1L879.4 721" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="872.6" y="714.8" width="6.7" height="3.6" rx="1.4" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="874.8" y="718.1" width="2.4" height="1.7" rx="0.5" fill="#3c3c43"/>
+<circle cx="876" cy="719" r="0.5" fill="#ffffff"/>
+<rect x="850" y="708" width="52" height="5" rx="2" fill="#ffffff" stroke="#3451b2" stroke-width="1.4"/>
+<rect x="855" y="709.3" width="42" height="1.1" rx="0.5" fill="#e9eaff"/>
+<path d="M876 708.4L876 712.6" fill="none" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M748 716Q796 692 842 716" fill="none" stroke="#67676c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#ah67676c)"/>
+<circle cx="796" cy="704" r="9" fill="#ffffff" stroke="#b8272c" stroke-width="2"/>
+<path d="M792 700L800 708" fill="none" stroke="#b8272c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M792 708L800 700" fill="none" stroke="#b8272c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="796" y="686" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" text-anchor="middle">automatic retry</text>
+<text x="704" y="748" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" text-anchor="middle">outcome unknown</text>
+<text x="876" y="748" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#3c3c43" text-anchor="middle">another unit</text>
+</svg>
