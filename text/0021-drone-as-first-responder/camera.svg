@@ -1,0 +1,395 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="740" viewBox="0 0 960 740" role="img" aria-labelledby="camera-title camera-desc">
+<title id="camera-title">The aircraft's camera, gimbal and lights, and who receives what</title>
+<desc id="camera-desc">Left, headed Seen from the front, the aircraft seen from the front over a street, with lettered parts and a magnified view of its gimbal camera in a round inset: a, the camera with a visible lens and, b, a thermal lens; c, the gimbal; d, a spotlight under the right arm, whose light falls on the street; e, an anti-collision light on top of the body; a red light on the camera shows that it is recording on board. The camera's view widens down to the street, where its footprint, f, is outlined, and brackets, g, mark a plain car that the camera tracks. A MAVLink line, labeled MAVLink, runs from the aircraft's antenna to the four receivers that use MAVLink, with an arrowhead at the antenna too: status goes out to all four, and camera control comes back from the remote pilot station and the operations center, whose branches have arrowheads at both ends. A band of film, the video stream, leaves the camera behind the landing gear and runs to a media server, labeled media server, outside MAVLink, with a key for short-lived access, and from there on to three receivers; where the film crosses the MAVLink line, the MAVLink line breaks around it. On the right, headed Receivers, five cards: records, drawn as two pages, which audit when recording starts and stops (recording on board); map: CAD map or TAK bridge, drawn as a map screen with the camera's footprint and the TAK logo, which draws where the camera looks and what it tracks (f, g); remote pilot station, a laptop showing the QGroundControl logo, with live video and camera status, which can hand camera control to an operator (c); operations center and dispatch, a video wall showing the tracked car and a camera operator's controller, where an operator can be given camera control (c); and responders' phones, in gray as outside MAVLink, with live video and short-lived access from the media server. Below, a key headed by the MAVLink logo and parts, protocols and messages, with a legend: a line for MAVLink and a band of film for video outside MAVLink. a, camera, protocol v2: VIDEO_STREAM_INFORMATION advertises the live streams: RTSP, WHEP, SRT and others; b, thermal stream: flagged VIDEO_STREAM_STATUS_FLAGS_THERMAL; c, gimbal: GIMBAL_MANAGER_STATUS, MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE, primary and secondary control; d, spotlight: MAV_CMD_ILLUMINATOR_ON_OFF and ILLUMINATOR_STATUS of the illuminator protocol; e, anti-collision light: outside the DFR protocol; a task never switches it off; f, where the camera looks: CAMERA_FOV_STATUS; g, what it tracks: CAMERA_TRACKING_GEO_STATUS; a red dot, recording on board: CAMERA_CAPTURE_STATUS.video_status, apart from streaming: VIDEO_STREAM_STATUS; a red crossed circle, stream URIs: no long-lived credentials: a URI in a broadcast reaches every system and is often logged.</desc>
+<defs>
+<marker id="ah3a5ccc" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3a5ccc"/></marker>
+<marker id="ah67676c" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#67676c"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="959" height="739" rx="10" fill="#ffffff" stroke="#e2e2e3"/>
+<rect x="24" y="24" width="400" height="428" rx="8" fill="#f7f8ff" stroke="#e2e2e3" stroke-width="1"/>
+<rect x="94" y="222" width="26" height="150" rx="1" fill="#e8eaff"/>
+<rect x="124" y="268" width="20" height="104" rx="1" fill="#e8eaff"/>
+<rect x="300" y="242" width="28" height="130" rx="1" fill="#e8eaff"/>
+<rect x="332" y="282" width="20" height="90" rx="1" fill="#e8eaff"/>
+<path d="M51.6 88a6.6 6.6 0 0 1 8.4 -8.4a9.6 9.6 0 0 1 16.8 -3.6a7.8 7.8 0 0 1 13.2 6a5.4 5.4 0 0 1 2.4 6z" fill="#edeeff"/>
+<path d="M61.8 81.4a7.2 5.4 0 0 1 12.6 0a4.8 3.6 0 0 1 7.8 0z" fill="#f6f6ff"/>
+<path d="M51.8 86.4H92.3V87Q92.4 88 91.2 88H52.8Q51.6 88 51.7 87Z" fill="#e6e8ff"/>
+<path d="M353 97a5.5 5.5 0 0 1 7 -7a8 8 0 0 1 14 -3a6.5 6.5 0 0 1 11 5a4.5 4.5 0 0 1 2 5z" fill="#edeeff"/>
+<text x="40" y="48" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#3c3c43" font-weight="600">Seen from the front</text>
+<rect x="26" y="286" width="62" height="86" rx="1.5" fill="#e4e5ea" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="84.5" y="286.5" width="3" height="85" rx="1" fill="#d6d7db"/>
+<rect x="26.5" y="286.5" width="61" height="2.4" rx="1" fill="#cccccf"/>
+<rect x="26.5" y="369" width="61" height="2.5" rx="0.8" fill="#dadbdf"/>
+<rect x="32" y="294" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="42" y="294" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="52" y="294" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="62" y="294" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="72" y="294" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="32" y="305" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="42" y="305" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="52" y="305" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="62" y="305" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="72" y="305" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="32" y="316" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="42" y="316" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="52" y="316" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="62" y="316" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="72" y="316" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="32" y="327" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="42" y="327" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="52" y="327" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="62" y="327" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="72" y="327" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="32" y="338" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="42" y="338" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="52" y="338" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="62" y="338" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="72" y="338" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="32" y="349" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="42" y="349" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="52" y="349" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="62" y="349" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="72" y="349" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="32" y="360" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="42" y="360" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="52" y="360" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="62" y="360" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="72" y="360" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="360" y="268" width="62" height="104" rx="1.5" fill="#e4e5ea" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="418.5" y="268.5" width="3" height="103" rx="1" fill="#d6d7db"/>
+<rect x="360.5" y="268.5" width="61" height="2.4" rx="1" fill="#cccccf"/>
+<rect x="360.5" y="369" width="61" height="2.5" rx="0.8" fill="#dadbdf"/>
+<rect x="366" y="276" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="376" y="276" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="386" y="276" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="396" y="276" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="406" y="276" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="366" y="287" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="376" y="287" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="386" y="287" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="396" y="287" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="406" y="287" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="366" y="298" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="376" y="298" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="386" y="298" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="396" y="298" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="406" y="298" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="366" y="309" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="376" y="309" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="386" y="309" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="396" y="309" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="406" y="309" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="366" y="320" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="376" y="320" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="386" y="320" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="396" y="320" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="406" y="320" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="366" y="331" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="376" y="331" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="386" y="331" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="396" y="331" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="406" y="331" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="366" y="342" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="376" y="342" width="5" height="5" rx="0.8" fill="#f0f0ff"/>
+<rect x="386" y="342" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="396" y="342" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="406" y="342" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="366" y="353" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="376" y="353" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="386" y="353" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="396" y="353" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<rect x="406" y="353" width="5" height="5" rx="0.8" fill="#ffffff"/>
+<path d="M25 372H423V444Q423 451 416 451H32Q25 451 25 444Z" fill="#e4e5ea"/>
+<rect x="25" y="372" width="398" height="6" rx="0" fill="#ced1da"/>
+<rect x="36" y="425" width="16" height="2.5" rx="1" fill="#ffffff"/>
+<rect x="72" y="425" width="16" height="2.5" rx="1" fill="#ffffff"/>
+<rect x="108" y="425" width="16" height="2.5" rx="1" fill="#ffffff"/>
+<rect x="144" y="425" width="16" height="2.5" rx="1" fill="#ffffff"/>
+<rect x="180" y="425" width="16" height="2.5" rx="1" fill="#ffffff"/>
+<rect x="216" y="425" width="16" height="2.5" rx="1" fill="#ffffff"/>
+<rect x="252" y="425" width="16" height="2.5" rx="1" fill="#ffffff"/>
+<rect x="288" y="425" width="16" height="2.5" rx="1" fill="#ffffff"/>
+<rect x="324" y="425" width="16" height="2.5" rx="1" fill="#ffffff"/>
+<rect x="360" y="425" width="16" height="2.5" rx="1" fill="#ffffff"/>
+<rect x="396" y="425" width="16" height="2.5" rx="1" fill="#ffffff"/>
+<polygon points="264,138 278,138 362,446 252,446" fill="#f5edd7"/>
+<polygon points="208,174 120,446 310,446" fill="#f8e1d6"/>
+<path d="M144 386L286 386L310 446L120 446Z" fill="none" stroke="#c45000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="124.4" cy="394.5" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="124.4" y="398.8" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">f</text>
+<path d="M186.2 425.6V417.4Q186.2 414.4 189.1 414.2L199.8 413.6L205.4 406.9L224.9 406.9L232.9 413.4L240.1 414.6Q243.2 414.9 243.2 417.9V424.5Q243.2 426.4 241.7 426.4H236.4A6.4 6.4 0 0 0 223.6 426.4H205.6A6.4 6.4 0 0 0 192.8 426.4H187.8Q186.2 426.4 186.2 425.6Z" fill="#ffffff" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="206.6,413 209.4,408.6 215,408.6 215,413" fill="#e9eaff"/>
+<polygon points="217.7,413 217.7,408.6 224.1,408.6 229.3,413" fill="#e9eaff"/>
+<rect x="204.3" y="413.9" width="0.9" height="6.8" rx="0.3" fill="#5672cd"/>
+<rect x="215.9" y="413.9" width="0.9" height="11.9" rx="0.3" fill="#5672cd"/>
+<rect x="229" y="413.9" width="0.9" height="6.8" rx="0.3" fill="#5672cd"/>
+<rect x="210.9" y="415" width="2.9" height="1.1" rx="0.4" fill="#3451b2"/>
+<rect x="220.5" y="415" width="2.9" height="1.1" rx="0.4" fill="#3451b2"/>
+<rect x="239.2" y="415.7" width="3.3" height="2.4" rx="0.9" fill="#ffffff" stroke="#3451b2" stroke-width="0.7"/>
+<rect x="186.4" y="415.9" width="2" height="3.5" rx="0.6" fill="#b8272c"/>
+<circle cx="199.2" cy="427.1" r="5" fill="#3c3c43"/>
+<circle cx="199.2" cy="427.1" r="2.8" fill="#dddddf"/>
+<circle cx="199.2" cy="427.1" r="1" fill="#3c3c43"/>
+<circle cx="230" cy="427.1" r="5" fill="#3c3c43"/>
+<circle cx="230" cy="427.1" r="2.8" fill="#dddddf"/>
+<circle cx="230" cy="427.1" r="1" fill="#3c3c43"/>
+<path d="M178 403V396H185" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M248 403V396H241" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M178 431V438H185" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M248 431V438H241" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="262" cy="404" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="262" y="408.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">g</text>
+<path d="M234 174H437" fill="none" stroke="#67676c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234 174H437" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 3.5"/>
+<path d="M437 174L450.5 174" fill="none" stroke="#67676c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<path d="M190 108L150 98" fill="none" stroke="#3451b2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="146.5" y="92" width="7" height="8" rx="1.5" fill="#3451b2"/>
+<ellipse cx="150" cy="90" rx="34" ry="3.6" fill="#e9eaff" stroke="#5672cd" stroke-width="1.1"/>
+<circle cx="150" cy="90" r="1.8" fill="#3451b2"/>
+<path d="M234 108L274 98" fill="none" stroke="#3451b2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270.5" y="92" width="7" height="8" rx="1.5" fill="#3451b2"/>
+<ellipse cx="274" cy="90" rx="34" ry="3.6" fill="#e9eaff" stroke="#5672cd" stroke-width="1.1"/>
+<circle cx="274" cy="90" r="1.8" fill="#3451b2"/>
+<path d="M192 128L172 188" fill="none" stroke="#3451b2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M158 188L184 188" fill="none" stroke="#3451b2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 128L252 188" fill="none" stroke="#3451b2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M266 188L240 188" fill="none" stroke="#3451b2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M182 116L112 112" fill="none" stroke="#3451b2" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="107.5" y="106" width="9" height="10" rx="2" fill="#3451b2"/>
+<ellipse cx="112" cy="104" rx="44" ry="4.6" fill="#e9eaff" stroke="#5672cd" stroke-width="1.3"/>
+<circle cx="112" cy="104" r="2.2" fill="#3451b2"/>
+<path d="M242 116L312 112" fill="none" stroke="#3451b2" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="307.5" y="106" width="9" height="10" rx="2" fill="#3451b2"/>
+<ellipse cx="312" cy="104" rx="44" ry="4.6" fill="#e9eaff" stroke="#5672cd" stroke-width="1.3"/>
+<circle cx="312" cy="104" r="2.2" fill="#3451b2"/>
+<path d="M232 102L232 84" fill="none" stroke="#3c3c43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="232" cy="83" r="2.2" fill="#3c3c43"/>
+<path d="M205.9 92.7L201 90" fill="none" stroke="#67676c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208.7 90L206 85" fill="none" stroke="#67676c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 88.8L212 83" fill="none" stroke="#67676c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215.3 90L218 85" fill="none" stroke="#67676c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218.1 92.7L223 90" fill="none" stroke="#67676c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206 101a6 6 0 0 1 12 0z" fill="#ffffff" stroke="#67676c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="174" y="100" width="76" height="32" rx="12" fill="#ff6600" stroke="#c45000" stroke-width="1.6"/>
+<rect x="188" y="108" width="48" height="6" rx="3" fill="#ff9c59"/>
+<path d="M270 114L270 121" fill="none" stroke="#3451b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="258" y="120" width="26" height="15" rx="5" fill="#ffffff" stroke="#3451b2" stroke-width="1.5"/>
+<path d="M263 123L263 129" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M269 123L269 129" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275 123L275 129" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="271" cy="136" rx="11" ry="3.2" fill="#fcf4dc" stroke="#915930" stroke-width="1.2"/>
+<rect x="203" y="131" width="18" height="6" rx="1.5" fill="#3451b2"/>
+<path d="M212 137L212 145" fill="none" stroke="#3451b2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M187 170V148Q187 145 190 145H234Q237 145 237 148V170" fill="none" stroke="#3451b2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="191" y="151" width="42" height="30" rx="8" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<circle cx="205" cy="166" r="8.5" fill="#3c3c43"/>
+<circle cx="205" cy="166" r="4.6" fill="#3a5ccc"/>
+<circle cx="202.8" cy="163.6" r="1.7" fill="#ffffff"/>
+<rect x="216.5" y="159" width="12" height="14" rx="3" fill="#3c3c43"/>
+<rect x="219" y="162" width="7" height="8" rx="1.5" fill="#67676c"/>
+<circle cx="197" cy="156" r="2.2" fill="#b8272c"/>
+<circle cx="212" cy="162" r="27" fill="none" stroke="#5672cd" stroke-width="1.4"/>
+<path d="M187 152L130 196" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 174L134 252" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="84" cy="226" r="56" fill="#ffffff" stroke="#5672cd" stroke-width="1.6"/>
+<path d="M44 232.4V192.4H124V232.4" fill="none" stroke="#3451b2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="50.4" y="202" width="67.2" height="48" rx="12.8" fill="#ffffff" stroke="#3451b2" stroke-width="1.8"/>
+<circle cx="72.8" cy="226" r="13.6" fill="#3c3c43"/>
+<circle cx="72.8" cy="226" r="7.4" fill="#3a5ccc"/>
+<circle cx="69.3" cy="222.2" r="2.7" fill="#ffffff"/>
+<rect x="91.2" y="214.8" width="19.2" height="22.4" rx="4.8" fill="#3c3c43"/>
+<rect x="95.2" y="219.6" width="11.2" height="12.8" rx="2.4" fill="#67676c"/>
+<circle cx="60" cy="210" r="3.5" fill="#b8272c"/>
+<circle cx="50" cy="256" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="50" y="260.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">a</text>
+<circle cx="118" cy="256" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="118" y="260.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">b</text>
+<circle cx="84" cy="170" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="84" y="174.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">c</text>
+<circle cx="302" cy="128" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="302" y="132.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">d</text>
+<circle cx="210" cy="66" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="210" y="70.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">e</text>
+<text x="610" y="36" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#3c3c43" font-weight="600">Receivers</text>
+<rect x="610" y="44" width="326" height="72" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<rect x="638" y="60" width="26" height="34" rx="2" fill="#ffffff" stroke="#3451b2" stroke-width="1.4"/>
+<path d="M632 66H649L656 73V98Q656 100 654 100H632Q630 100 630 98V68Q630 66 632 66Z" fill="#ffffff" stroke="#3451b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M649 66V73H656" fill="#e9eaff" stroke="#3451b2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M635 75L645 75" fill="none" stroke="#3451b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M635 81L651 81" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M635 87L651 87" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M635 93L645 93" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="686" y="68" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#3c3c43" font-weight="600">Records</text>
+<text x="686" y="88" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">audit when recording starts and</text>
+<text x="686" y="104" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">stops (recording on board)</text>
+<rect x="610" y="128" width="326" height="72" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<rect x="624" y="135" width="48" height="32" rx="3" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="627.5" y="138.5" width="41" height="25" rx="1.5" fill="#f6f6f7"/>
+<rect x="628.6" y="139.6" width="11.5" height="10.3" rx="0.8" fill="#e1e1e3"/>
+<rect x="628.6" y="152.1" width="11.5" height="10.3" rx="0.8" fill="#e1e1e3"/>
+<rect x="642.3" y="139.6" width="11.5" height="10.3" rx="0.8" fill="#e1e1e3"/>
+<rect x="642.3" y="152.1" width="11.5" height="10.3" rx="0.8" fill="#e1e1e3"/>
+<rect x="655.9" y="139.6" width="11.5" height="10.3" rx="0.8" fill="#e1e1e3"/>
+<polygon points="629.4,158.4 667.4,150.1 666.6,146.8 628.6,155.1" fill="#f6f6f7"/>
+<polygon points="640.6,140.4 646.4,162.4 649.6,161.6 643.9,139.6" fill="#f6f6f7"/>
+<path d="M629 156.8L667 148.4" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M642.2 140L648 162" fill="none" stroke="#5672cd" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="641,145 657,145 663,159 635,159" fill="#f8e1d6" stroke="#c45000" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M644 152.5V149.5H647" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M654 152.5V149.5H651" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 152.5V155.5H647" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M654 152.5V155.5H651" fill="none" stroke="#3451b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<image x="638" y="171" width="20" height="21.4" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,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"/>
+<text x="686" y="152" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#3c3c43" font-weight="600">Map: CAD map or TAK bridge</text>
+<text x="686" y="172" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">draws where the camera looks and</text>
+<text x="686" y="188" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">what it tracks (f, g)</text>
+<rect x="610" y="212" width="326" height="72" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<rect x="627" y="228" width="44" height="32.4" rx="3" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="630.5" y="231.5" width="37" height="25.4" rx="1.5" fill="#f6f6f7"/>
+<image x="639" y="234.2" width="20" height="20" preserveAspectRatio="xMidYMid meet" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJMYXllcl8xIiB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHg9IjAiIHk9IjAiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDcyIDcyIj4KICAgIDxzdHlsZSBpZD0ic3R5bGU4NzMiIHR5cGU9InRleHQvY3NzIj4KICAgICAgICAuc3Qxe2ZpbGw6IzRiMmM2ZH0uc3Qye2ZpbGw6IzVlY2JmMX0KICAgIDwvc3R5bGU+CiAgICA8cGF0aCBpZD0icGF0aDg3Ny0zIiBkPSJNNTAuOTIyLjMwMUgyMS4wNzhDOS43NjMuODAzLjczOSA5LjQxNy4zMDIgMjEuMDc3VjUwLjkyQy43OCA2Mi40MTEgOS43NjYgNzEuMjQ2IDIxLjA3OCA3MS42OTdINTAuOTJjMTEuNDQ4LS4zMzEgMjAuNTMzLTkuODM0IDIwLjc3Ni0yMC43NzZWMjEuMDc3QzcxLjM0MiAxMC4yODQgNjIuOTI1LjczNSA1MC45MjIuMzAxIiBjbGFzcz0ic3QxIiBzdHlsZT0iZmlsbDojZmZmO2ZpbGwtb3BhY2l0eToxIi8+CiAgICA8cGF0aCBpZD0icGF0aDg3Ny0xIiBkPSJNNDkuNjY5IDMuMzAySDIyLjMzYy0xMC44NTctLjM3OS0xOS40IDguNDk1LTE5LjAzIDE5LjAzVjQ5LjY3Yy0uMzQ4IDEwLjYyMiA4LjQwMiAxOS4zODkgMTkuMDMgMTkuMDMyaDI3LjMzN2MxMC43ODguMTY0IDE5LjM0NS04LjIxIDE5LjAzLTE5LjAzdi0yNy4zNGMuMjgtMTAuODM3LTguNDcxLTE5LjMxNC0xOS4wMy0xOS4wMzFaIiBjbGFzcz0ic3QxIiBzdHlsZT0iZmlsbDojNGIyYzZkO2ZpbGwtb3BhY2l0eTouOTk2MTExMTUiLz4KICAgIDxwYXRoIGlkPSJwYXRoODc5IiBkPSJNMzQuNyAxMi42MDdoLS4xMzdjLTExLjQyMy45OTItMjAuNTIgMTAuMTIzLTIxLjU0NiAyMS41NDZ2LjI0YzAgLjc1Mi42MTYgMS4zMzQgMS4zMzQgMS4zMzRzMS4zLS41ODEgMS4zMzQtMS4yNjVjLjg1NS0xMC4xNTcgOC45Ni0xOC4yNjMgMTkuMDg0LTE5LjE1MmExLjMzMyAxLjMzMyAwIDAgMCAxLjI2NS0xLjI2NXYtLjA2OGMuMDM0LS43ODgtLjU4MS0xLjM3LTEuMzM0LTEuMzciIGNsYXNzPSJzdDIiLz4KICAgIDxwYXRoIGlkPSJwYXRoODgxIiBkPSJNMzQuNyAxNy45MDhoLS4xNzFjLTguNTg0Ljk5Mi0xNS4zOSA3Ljk2OS0xNi4yMTEgMTYuMjc5di4xNzFjMCAuNzUyLjYxNiAxLjMzNCAxLjMzNCAxLjMzNHMxLjMtLjU4MSAxLjMzNC0xLjI2NXYtLjAzNGMuODU1LTcuMjUgNi41NjYtMTIuOTk2IDEzLjc4My0xMy44NTFhMS4zMzMgMS4zMzMgMCAwIDAgMS4yNjUtMS4yNjV2LS4wNjhjLjAzNC0uNzE5LS41ODEtMS4zMDEtMS4zMzQtMS4zMDEiIGNsYXNzPSJzdDIiLz4KICAgIDxwYXRoIGlkPSJwYXRoODgzIiBkPSJNMzQuNyAyMy4yNDNjLS4wNjggMC0uMTcxIDAtLjIzOS4wMzQtNS41MDYuOTIzLTkuODUgNS4zMDEtMTAuNzczIDEwLjgwN3YuMDM0YzAgLjA2OC0uMDM0LjIwNS0uMDM0LjIzOSAwIC43NTIuNTgxIDEuMzM0IDEuMzM0IDEuMzM0aC4xNzFjLjYxNi0uMDY4IDEuMTI5LS41ODEgMS4xNjMtMS4xOTd2LS4xMzdjLjc4Ny00LjI3NSA0LjE3Mi03LjY2MSA4LjQ4Mi04LjQ0N2guMDY4Yy42NS0uMDY4IDEuMTYzLS42MTYgMS4xNjMtMS4yNjV2LS4wNjhjLjAzMy0uNzE4LS41ODItMS4zMzQtMS4zMzUtMS4zMzQiIGNsYXNzPSJzdDIiLz4KICAgIDxwYXRoIGlkPSJwYXRoODgzLTMiIGQ9Im00OS43NDggNTUuODAyLTMuNjU5LTMuNjU5Yy0yLjczNiAxLjY0Mi01Ljk1MSAyLjU2NS05LjM3MSAyLjU2NS05LjUwOCAwLTE3LjM3NC03LjIxNi0xOC4zMzEtMTYuNDg0aDcuOTY5YTEwLjUyIDEwLjUyIDAgMCAwIDExLjQyMyA4LjU1IDkuNCA5LjQgMCAwIDAgMi4zOTQtLjU0N2wtMy43MjgtMy43MjggNS42MDktNS42MDkgNC4wNyA0LjAzNmMuNTQ3LTEuMTI5LjkyMy0yLjM2IDEuMDYtMy42NTkuNTQ3LTUuNjQzLTMuMzUyLTEwLjQ2NS04LjU4NC0xMS4zODl2LTcuOTY5YzkuMjY4Ljk1OCAxNi41MTkgOC43ODkgMTYuNTE5IDE4LjMzMSAwIDMuODY1LTEuMTk3IDcuNDktMy4yNDkgMTAuNDMxbDMuNDg4IDMuNDg4eiIgY2xhc3M9InN0MiIgc3R5bGU9ImZpbGw6I2ZmZjtmaWxsLW9wYWNpdHk6MSIvPgo8L3N2Zz4K"/>
+<polygon points="622,261.4 676,261.4 671,267.4 627,267.4" fill="#f6f6f7" stroke="#3451b2" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="635" y="262.9" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="638.6" y="262.9" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="642.2" y="262.9" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="645.8" y="262.9" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="649.4" y="262.9" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="653" y="262.9" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="656.6" y="262.9" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="660.2" y="262.9" width="2.8" height="1.4" rx="0.4" fill="#c2c2c4"/>
+<rect x="643.5" y="265.3" width="11" height="1.1" rx="0.5" fill="#c2c2c4"/>
+<text x="686" y="236" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#3c3c43" font-weight="600">Remote pilot station</text>
+<text x="686" y="256" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">live video and camera status; can hand</text>
+<text x="686" y="272" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">camera control to an operator (c)</text>
+<rect x="610" y="296" width="326" height="72" rx="8" fill="#e9eaff" stroke="#5672cd" stroke-width="1.5"/>
+<rect x="624" y="302" width="50" height="28" rx="3" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="627.5" y="305.5" width="43" height="21" rx="1.5" fill="#f6f6f7"/>
+<path d="M637.1 320.9V317.4Q637.1 316.1 638.3 316L643 315.7L645.4 312.7L654 312.7L657.4 315.6L660.6 316.1Q662 316.3 662 317.5V320.4Q662 321.3 661.3 321.3H659A2.8 2.8 0 0 0 653.4 321.3H645.5A2.8 2.8 0 0 0 640 321.3H637.8Q637.1 321.3 637.1 320.9Z" fill="#ffffff" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="646,315.4 647.2,313.5 649.7,313.5 649.7,315.4" fill="#e9eaff"/>
+<polygon points="650.8,315.4 650.8,313.5 653.6,313.5 655.9,315.4" fill="#e9eaff"/>
+<rect x="660.2" y="316.6" width="1.4" height="1.1" rx="0.4" fill="#ffffff" stroke="#3451b2" stroke-width="0.7"/>
+<rect x="637.2" y="316.7" width="0.9" height="1.5" rx="0.2" fill="#b8272c"/>
+<circle cx="642.8" cy="321.6" r="2.2" fill="#3c3c43"/>
+<circle cx="642.8" cy="321.6" r="1.2" fill="#dddddf"/>
+<circle cx="642.8" cy="321.6" r="0.4" fill="#3c3c43"/>
+<circle cx="656.2" cy="321.6" r="2.2" fill="#3c3c43"/>
+<circle cx="656.2" cy="321.6" r="1.2" fill="#dddddf"/>
+<circle cx="656.2" cy="321.6" r="0.4" fill="#3c3c43"/>
+<circle cx="632.5" cy="310" r="2.2" fill="#b8272c"/>
+<rect x="635" y="352" width="26" height="9" rx="3" fill="#ffffff" stroke="#3451b2" stroke-width="1.5"/>
+<path d="M648 352L650 340" fill="none" stroke="#3451b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="650" cy="338" r="3.6" fill="#5672cd"/>
+<circle cx="656" cy="356.5" r="1.6" fill="#b8272c"/>
+<text x="686" y="320" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#3c3c43" font-weight="600">Operations center and dispatch</text>
+<text x="686" y="340" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">video wall; an operator can be given</text>
+<text x="686" y="356" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">camera control (c)</text>
+<rect x="610" y="380" width="326" height="72" rx="8" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1"/>
+<rect x="628" y="394" width="22" height="40" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="631" y="399" width="16" height="28" rx="1" fill="#f6f6f7"/>
+<polygon points="636,408 643,412 636,418" fill="#3a5ccc"/>
+<circle cx="639" cy="430.4" r="1.4" fill="#3451b2"/>
+<rect x="652" y="400" width="20" height="36" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="655" y="405" width="14" height="24" rx="1" fill="#f6f6f7"/>
+<polygon points="659,414 666,416 659,422" fill="#3a5ccc"/>
+<circle cx="662" cy="432.4" r="1.4" fill="#3451b2"/>
+<text x="686" y="404" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#3c3c43" font-weight="600">Responders' phones</text>
+<text x="686" y="424" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">live video, with short-lived access</text>
+<text x="686" y="440" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">from the media server</text>
+<path d="M516 174H548V432" fill="none" stroke="#67676c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M516 174H548V432" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 3.5"/>
+<path d="M548 264H595" fill="none" stroke="#67676c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M548 264H595" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 3.5"/>
+<path d="M595 264L608.5 264" fill="none" stroke="#67676c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<path d="M548 348H595" fill="none" stroke="#67676c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M548 348H595" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 3.5"/>
+<path d="M595 348L608.5 348" fill="none" stroke="#67676c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<path d="M548 432H595" fill="none" stroke="#67676c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M548 432H595" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 3.5"/>
+<path d="M595 432L608.5 432" fill="none" stroke="#67676c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<rect x="452" y="146" width="64" height="56" rx="4" fill="#ffffff" stroke="#67676c" stroke-width="1.6"/>
+<rect x="457" y="150" width="54" height="14.7" rx="2" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1"/>
+<circle cx="503" cy="157.3" r="1.8" fill="#18794e"/>
+<path d="M462 157.3L494 157.3" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="457" y="166.7" width="54" height="14.7" rx="2" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1"/>
+<circle cx="503" cy="174" r="1.8" fill="#18794e"/>
+<path d="M462 174L494 174" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="457" y="183.3" width="54" height="14.7" rx="2" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1"/>
+<circle cx="503" cy="190.7" r="1.8" fill="#18794e"/>
+<path d="M462 190.7L494 190.7" fill="none" stroke="#67676c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="484" y="220" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43" font-weight="600" text-anchor="middle">media server</text>
+<text x="484" y="236" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c" text-anchor="middle">outside MAVLink</text>
+<circle cx="448" cy="255" r="4.6" fill="#ffffff" stroke="#67676c" stroke-width="1.8"/>
+<path d="M452.6 255L463 255" fill="none" stroke="#67676c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460 255L460 258.6" fill="none" stroke="#67676c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M463 255L463 258.6" fill="none" stroke="#67676c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="468" y="259" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">short-lived</text>
+<text x="468" y="274" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">access</text>
+<path d="M232 79.3V50H578V255" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#ah3a5ccc)"/>
+<path d="M578 273L578 322" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M578 70L608 70" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah3a5ccc)"/>
+<path d="M578 154L608 154" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah3a5ccc)"/>
+<path d="M578 238L608 238" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah3a5ccc)" marker-start="url(#ah3a5ccc)"/>
+<path d="M578 322L608 322" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah3a5ccc)" marker-start="url(#ah3a5ccc)"/>
+<text x="440" y="42" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3451b2" font-weight="600">MAVLink</text>
+<rect x="24" y="466" width="912" height="250" rx="8" fill="#f6f6f7" stroke="#e2e2e3" stroke-width="1"/>
+<image x="42" y="479" width="104.3" height="20" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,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"/>
+<text x="156.3" y="494" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#3c3c43" font-weight="600">parts, protocols and messages</text>
+<path d="M560 489L596 489" fill="none" stroke="#3a5ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="604" y="493.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">MAVLink</text>
+<path d="M684 489H720" fill="none" stroke="#67676c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M684 489H720" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 3.5"/>
+<text x="730" y="493.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">video, outside MAVLink</text>
+<circle cx="52" cy="522" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="52" y="526.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">a</text>
+<text x="72" y="526.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Camera, protocol v2</text>
+<rect x="240" y="512" width="173" height="20" rx="4" fill="#eff0f3"/>
+<text x="246" y="526" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">VIDEO_STREAM_INFORMATION</text>
+<text x="420" y="526.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c">advertises the live streams: RTSP, WHEP, SRT and others</text>
+<circle cx="52" cy="543.5" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="52" y="547.8" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">b</text>
+<text x="72" y="548" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Thermal stream</text>
+<text x="240" y="548" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c">flagged</text>
+<rect x="296" y="533.5" width="233.4" height="20" rx="4" fill="#eff0f3"/>
+<text x="302" y="547.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">VIDEO_STREAM_STATUS_FLAGS_THERMAL</text>
+<circle cx="52" cy="565" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="52" y="569.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">c</text>
+<text x="72" y="569.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Gimbal</text>
+<rect x="240" y="555" width="152.9" height="20" rx="4" fill="#eff0f3"/>
+<text x="246" y="569" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">GIMBAL_MANAGER_STATUS</text>
+<rect x="399.9" y="555" width="246.8" height="20" rx="4" fill="#eff0f3"/>
+<text x="405.9" y="569" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE</text>
+<text x="653.8" y="569.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c">primary and secondary control</text>
+<circle cx="52" cy="586.5" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="52" y="590.8" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">d</text>
+<text x="72" y="591" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Spotlight</text>
+<rect x="240" y="576.5" width="186.5" height="20" rx="4" fill="#eff0f3"/>
+<text x="246" y="590.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">MAV_CMD_ILLUMINATOR_ON_OFF</text>
+<rect x="433.5" y="576.5" width="132.8" height="20" rx="4" fill="#eff0f3"/>
+<text x="439.5" y="590.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">ILLUMINATOR_STATUS</text>
+<text x="573.2" y="591" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c">of the illuminator protocol</text>
+<circle cx="52" cy="608" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="52" y="612.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">e</text>
+<text x="72" y="612.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Anti-collision light</text>
+<text x="240" y="612.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c">outside the DFR protocol; a task never switches it off</text>
+<circle cx="52" cy="629.5" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="52" y="633.8" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">f</text>
+<text x="72" y="634" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Where the camera looks</text>
+<rect x="240" y="619.5" width="126.1" height="20" rx="4" fill="#eff0f3"/>
+<text x="246" y="633.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">CAMERA_FOV_STATUS</text>
+<circle cx="52" cy="651" r="10" fill="#3451b2" stroke="#ffffff" stroke-width="2"/>
+<text x="52" y="655.3" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">g</text>
+<text x="72" y="655.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">What it tracks</text>
+<rect x="240" y="641" width="186.5" height="20" rx="4" fill="#eff0f3"/>
+<text x="246" y="655" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">CAMERA_TRACKING_GEO_STATUS</text>
+<circle cx="52" cy="672.5" r="6" fill="#b8272c"/>
+<text x="72" y="677" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Recording on board</text>
+<rect x="240" y="662.5" width="240.1" height="20" rx="4" fill="#eff0f3"/>
+<text x="246" y="676.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">CAMERA_CAPTURE_STATUS.video_status</text>
+<text x="556.3" y="677" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c" text-anchor="middle">apart from streaming:</text>
+<rect x="632.4" y="662.5" width="139.5" height="20" rx="4" fill="#eff0f3"/>
+<text x="638.4" y="676.5" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2">VIDEO_STREAM_STATUS</text>
+<circle cx="52" cy="694" r="8" fill="#ffffff" stroke="#b8272c" stroke-width="2"/>
+<path d="M48.4 690.4L55.6 697.6" fill="none" stroke="#b8272c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48.4 697.6L55.6 690.4" fill="none" stroke="#b8272c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="698.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Stream URIs</text>
+<text x="240" y="698.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c">no long-lived credentials: a URI in a broadcast reaches every system and is often logged</text>
+</svg>

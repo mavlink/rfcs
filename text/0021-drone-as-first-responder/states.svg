@@ -1,0 +1,863 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="700" viewBox="0 0 960 700" role="img" aria-labelledby="states-title states-desc">
+<title id="states-title">One response, reported as separate kinds of state</title>
+<desc id="states-desc">A table that follows one nominal DFR response from the arrival of a request to the secured aircraft, one row per event, with time running down an arrow on the left. Each row starts with a small drawing of the dock bay on the left, the incident pin on the right and the aircraft, then names the event. The columns after it are TASK_STATUS, from the task manager (a processor drawn in its header): state, phase, and the flags ARMED, AIRBORNE and TARGET_IN_VIEW; and DOCK_STATUS, from the dock bay (a dock drawn in its header): state, cover and aircraft in bay. Under the headers, each kind of state is named in a few words: for TASK_STATUS, state is the decision, phase the physical progress and flags independent facts; for DOCK_STATUS, state is the bay's operation, and cover and aircraft in bay are sensed by the dock. A key in the top left corner, headed by the MAVLink logo and the words fields at each event, names the three drawings (dock bay, aircraft and incident) and explains the marks: a highlighted box is a value that changed at that event; a light block below it holds the value while it stays unchanged, written again in gray in each row; a set flag is a filled dot, joined by a bar to the next row in which it is still set; a clear flag is an open dot; a ring marks a flag that changed; and alternating shading, with a rule between groups, groups the rows of one phase. Enum prefixes are omitted. RECEIVED is marked optional, since a manager that validates at once skips it. The rows: 1. Request arrives (drawing: an envelope arrives at the closed dock, which holds the aircraft): state RECEIVED, marked optional, phase NONE, no flag set; dock state IDLE, cover CLOSED, aircraft in bay SECURED. 2. Waits for the remote pilot (drawing: a headset and a clock): state PENDING_CONFIRMATION, phase NONE, no flag set; dock state IDLE, cover CLOSED, aircraft in bay SECURED. 3. Pilot accepts, dock prepares (drawing: a check mark, and the cover starts to open): state ACCEPTED, phase PREPARING, no flag set; dock state PREPARING_LAUNCH, cover OPENING, aircraft in bay SECURED. 4. Dock ready for launch (drawing: the cover open and the aircraft on the pad): state ACCEPTED, phase PREPARING, no flag set; dock state READY_FOR_LAUNCH, cover OPEN, aircraft in bay PRESENT. 5. Arming and takeoff commanded (drawing: an envelope, the command, for the aircraft on the pad, its rotors still): state ACTIVE, phase LAUNCHING, no flag set; dock state READY_FOR_LAUNCH, cover OPEN, aircraft in bay PRESENT. 6. Aircraft reports armed (drawing: the rotors turning on the pad): state ACTIVE, phase LAUNCHING, flag ARMED set; dock state READY_FOR_LAUNCH, cover OPEN, aircraft in bay PRESENT. 7. Airborne, pad empty (drawing: the aircraft lifting off from the open bay): state ACTIVE, phase LAUNCHING, flags ARMED and AIRBORNE set; dock state READY_FOR_LAUNCH, cover OPEN, aircraft in bay ABSENT. 8. Dock closed, aircraft en route (drawing: the dock closed and the aircraft on its way): state ACTIVE, phase EN_ROUTE, flags ARMED and AIRBORNE set; dock state IDLE, cover CLOSED, aircraft in bay ABSENT. 9. Arrives on scene (drawing: the aircraft over the incident): state ACTIVE, phase ON_SCENE, flags ARMED and AIRBORNE set; dock state IDLE, cover CLOSED, aircraft in bay ABSENT. 10. Target in the camera's view (drawing: the camera's view on the incident): state ACTIVE, phase ON_SCENE, flags ARMED, AIRBORNE and TARGET_IN_VIEW set; dock state IDLE, cover CLOSED, aircraft in bay ABSENT. 11. Released, dock prepares (drawing: the aircraft flying back while the cover opens): state ACTIVE, phase RETURNING, flags ARMED and AIRBORNE set; dock state PREPARING_RECOVERY, cover OPENING, aircraft in bay ABSENT. 12. Dock ready, aircraft descends (drawing: the landing aid on and the aircraft over the open bay): state ACTIVE, phase LANDING, flags ARMED and AIRBORNE set; dock state READY_FOR_RECOVERY, cover OPEN, aircraft in bay ABSENT. 13. Touchdown: landed, still armed (drawing: the aircraft on the pad, rotors still turning): state ACTIVE, phase LANDED, flag ARMED set; dock state READY_FOR_RECOVERY, cover OPEN, aircraft in bay PRESENT. 14. Disarmed, not yet secured (drawing: the rotors stopped and the cover closing): state ACTIVE, phase LANDED, no flag set; dock state SECURING, cover CLOSING, aircraft in bay PRESENT. 15. Secured and charging (drawing: the cover closed over the aircraft, and a charging bolt): state COMPLETED, phase SECURED, no flag set; dock state IDLE, cover CLOSED, aircraft in bay SECURED. The task is accepted before the aircraft moves and active from the command to arm and take off; the ARMED flag is set only when the aircraft reports that it is armed. The aircraft lands while still armed, is disarmed later, and the task is completed only when the dock reports the aircraft secured.</desc>
+<defs>
+<marker id="ah67676c" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#67676c"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="959" height="699" rx="10" fill="#ffffff" stroke="#e2e2e3"/>
+<rect x="24" y="256" width="912" height="32" rx="0" fill="#f6f6f7"/>
+<rect x="24" y="288" width="912" height="32" rx="0" fill="#f6f6f7"/>
+<rect x="24" y="416" width="912" height="32" rx="0" fill="#f6f6f7"/>
+<rect x="24" y="512" width="912" height="32" rx="0" fill="#f6f6f7"/>
+<rect x="24" y="576" width="912" height="32" rx="0" fill="#f6f6f7"/>
+<rect x="24" y="608" width="912" height="32" rx="0" fill="#f6f6f7"/>
+<rect x="124" y="224" width="812" height="1" rx="0" fill="#e2e2e3"/>
+<rect x="124" y="288" width="812" height="1" rx="0" fill="#e2e2e3"/>
+<rect x="24" y="256" width="912" height="1" rx="0" fill="#c2c2c4"/>
+<rect x="124" y="352" width="812" height="1" rx="0" fill="#e2e2e3"/>
+<rect x="124" y="384" width="812" height="1" rx="0" fill="#e2e2e3"/>
+<rect x="24" y="320" width="912" height="1" rx="0" fill="#c2c2c4"/>
+<rect x="24" y="416" width="912" height="1" rx="0" fill="#c2c2c4"/>
+<rect x="124" y="480" width="812" height="1" rx="0" fill="#e2e2e3"/>
+<rect x="24" y="448" width="912" height="1" rx="0" fill="#c2c2c4"/>
+<rect x="24" y="512" width="912" height="1" rx="0" fill="#c2c2c4"/>
+<rect x="24" y="544" width="912" height="1" rx="0" fill="#c2c2c4"/>
+<rect x="124" y="608" width="812" height="1" rx="0" fill="#e2e2e3"/>
+<rect x="24" y="576" width="912" height="1" rx="0" fill="#c2c2c4"/>
+<rect x="24" y="640" width="912" height="1" rx="0" fill="#c2c2c4"/>
+<rect x="24" y="191" width="912" height="1" rx="0" fill="#c2c2c4"/>
+<rect x="24" y="672" width="912" height="1" rx="0" fill="#c2c2c4"/>
+<rect x="344" y="16" width="312" height="38" rx="6" fill="#e9eaff"/>
+<rect x="354" y="24.8" width="89.2" height="20.5" rx="4" fill="#d6d8ff"/>
+<text x="360" y="39.1" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11.5" fill="#3451b2">TASK_STATUS</text>
+<text x="451.2" y="39.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">from the task manager</text>
+<rect x="666" y="16" width="270" height="38" rx="6" fill="#e9eaff"/>
+<rect x="676" y="24.8" width="89.2" height="20.5" rx="4" fill="#d6d8ff"/>
+<text x="682" y="39.1" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11.5" fill="#3451b2">DOCK_STATUS</text>
+<text x="773.2" y="39.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43">from the dock bay</text>
+<path d="M630 20L630 26" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M630 44L630 50" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M620 30L626 30" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 30L650 30" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633.3 20L633.3 26" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633.3 44L633.3 50" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M620 33.3L626 33.3" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 33.3L650 33.3" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M636.7 20L636.7 26" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M636.7 44L636.7 50" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M620 36.7L626 36.7" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 36.7L650 36.7" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640 20L640 26" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640 44L640 50" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M620 40L626 40" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 40L650 40" fill="none" stroke="#3451b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="625" y="25" width="20" height="20" rx="4" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<rect x="632" y="32" width="6" height="6" rx="2" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<circle cx="630" cy="30" r="1.6" fill="#3451b2"/>
+<rect x="900" y="31.5" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="902" y="33.5" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="902.5" y="38.3" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<path d="M912 35L906.9 33" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M912 35L917.1 33" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M912 35L906.9 37.1" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M912 35L917.1 37.1" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M906.9 33L906.9 32.1" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="906.9" cy="32.1" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="906.9" cy="32.1" r="0.8" fill="#3451b2"/>
+<path d="M917.1 33L917.1 32.1" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="917.1" cy="32.1" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="917.1" cy="32.1" r="0.8" fill="#3451b2"/>
+<path d="M906.9 37.1L906.9 36.2" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="906.9" cy="36.2" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="906.9" cy="36.2" r="0.8" fill="#3451b2"/>
+<path d="M917.1 37.1L917.1 36.2" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="917.1" cy="36.2" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="917.1" cy="36.2" r="0.8" fill="#3451b2"/>
+<path d="M910.5 36.1L909.6 38.1" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M913.5 36.1L914.4 38.1" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="909.6" y="33.7" width="4.8" height="2.6" rx="1" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="911.1" y="36.1" width="1.7" height="1.2" rx="0.3" fill="#3c3c43"/>
+<circle cx="912" cy="36.7" r="0.3" fill="#ffffff"/>
+<polygon points="900,31.5 912,31.5 912,29.9 900,29.9" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="924,31.5 912,31.5 912,29.9 924,29.9" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<text x="346" y="82" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43" font-weight="600">state:</text>
+<text x="400" y="82" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">the decision</text>
+<text x="346" y="101" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43" font-weight="600">phase:</text>
+<text x="400" y="101" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">physical progress</text>
+<text x="346" y="120" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43" font-weight="600">flags:</text>
+<text x="400" y="120" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">independent facts</text>
+<text x="668" y="82" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43" font-weight="600">state:</text>
+<text x="770" y="82" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">the bay's operation</text>
+<text x="668" y="101" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43" font-weight="600">cover:</text>
+<text x="770" y="101" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">sensed by the dock</text>
+<text x="668" y="120" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3c3c43" font-weight="600">aircraft in bay:</text>
+<text x="770" y="120" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">sensed by the dock</text>
+<text x="346" y="180" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c" font-weight="600">state</text>
+<text x="496" y="180" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c" font-weight="600">phase</text>
+<text x="668" y="180" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c" font-weight="600">state</text>
+<text x="806" y="180" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c" font-weight="600">cover</text>
+<text x="874" y="164" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c" font-weight="600">aircraft</text>
+<text x="874" y="180" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c" font-weight="600">in bay</text>
+<text x="591" y="182" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2" transform="rotate(-90 591 182)">ARMED</text>
+<text x="619" y="182" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2" transform="rotate(-90 619 182)">AIRBORNE</text>
+<text x="647" y="182" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="11" fill="#3451b2" transform="rotate(-90 647 182)">TARGET_IN_VIEW</text>
+<text x="26" y="180" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c" font-weight="600">time</text>
+<text x="132" y="180" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#67676c" font-weight="600">event</text>
+<path d="M31 198L31 666" fill="none" stroke="#67676c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah67676c)"/>
+<rect x="42" y="195" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 217H124V217a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 217l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="209" r="1.4" fill="#ffffff"/>
+<rect x="53" y="207" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="209" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="213.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<path d="M65 210.5L59.9 208.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 210.5L70.1 208.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 210.5L59.9 212.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 210.5L70.1 212.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.9 208.5L59.9 207.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="207.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="207.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 208.5L70.1 207.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="207.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="207.7" r="0.8" fill="#3451b2"/>
+<path d="M59.9 212.6L59.9 211.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="211.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="211.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 212.6L70.1 211.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="211.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="211.7" r="0.8" fill="#3451b2"/>
+<path d="M63.5 211.6L62.6 213.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.5 211.6L67.4 213.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="62.6" y="209.2" width="4.8" height="2.6" rx="1" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="64.2" y="211.6" width="1.7" height="1.2" rx="0.3" fill="#3c3c43"/>
+<circle cx="65" cy="212.2" r="0.3" fill="#ffffff"/>
+<polygon points="53,207 65,207 65,205.4 53,205.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,207 65,207 65,205.4 77,205.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<rect x="90" y="199" width="13" height="9" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<path d="M90 199.8l6.5 4.4l6.5 -4.4" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="212.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Request arrives</text>
+<rect x="42" y="227" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 249H124V249a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 249l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="241" r="1.4" fill="#ffffff"/>
+<rect x="53" y="239" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="241" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="245.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<path d="M65 242.5L59.9 240.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 242.5L70.1 240.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 242.5L59.9 244.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 242.5L70.1 244.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.9 240.5L59.9 239.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="239.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="239.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 240.5L70.1 239.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="239.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="239.7" r="0.8" fill="#3451b2"/>
+<path d="M59.9 244.6L59.9 243.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="243.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="243.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 244.6L70.1 243.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="243.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="243.7" r="0.8" fill="#3451b2"/>
+<path d="M63.5 243.6L62.6 245.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.5 243.6L67.4 245.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="62.6" y="241.2" width="4.8" height="2.6" rx="1" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="64.2" y="243.6" width="1.7" height="1.2" rx="0.3" fill="#3c3c43"/>
+<circle cx="65" cy="244.2" r="0.3" fill="#ffffff"/>
+<polygon points="53,239 65,239 65,237.4 53,237.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,239 65,239 65,237.4 77,237.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M81 237a4.5 4.5 0 0 1 9 0" fill="none" stroke="#3451b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="79.5" y="236" width="3" height="5" rx="1" fill="#5672cd"/>
+<rect x="81.8" y="236.6" width="0.9" height="3.8" rx="0.5" fill="#3451b2"/>
+<rect x="88.5" y="236" width="3" height="5" rx="1" fill="#5672cd"/>
+<rect x="88.3" y="236.6" width="0.9" height="3.8" rx="0.5" fill="#3451b2"/>
+<path d="M81 241q0 3 3.5 3.5" fill="none" stroke="#3451b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="84" y="243.8" width="1.9" height="1.3" rx="0.7" fill="#3451b2"/>
+<circle cx="99.5" cy="238" r="4.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.6"/>
+<path d="M99.5 238L99.5 235.2" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99.5 238L101.5 238.5" fill="none" stroke="#3451b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="99.5" cy="238" r="1" fill="#3451b2"/>
+<text x="132" y="244.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Waits for the remote pilot</text>
+<rect x="42" y="259" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 281H124V281a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 281l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="273" r="1.4" fill="#ffffff"/>
+<rect x="53" y="271" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="273" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="277.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<path d="M65 274.5L59.9 272.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 274.5L70.1 272.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 274.5L59.9 276.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 274.5L70.1 276.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.9 272.5L59.9 271.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="271.6" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="271.6" r="0.8" fill="#3451b2"/>
+<path d="M70.1 272.5L70.1 271.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="271.6" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="271.6" r="0.8" fill="#3451b2"/>
+<path d="M59.9 276.6L59.9 275.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="275.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="275.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 276.6L70.1 275.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="275.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="275.7" r="0.8" fill="#3451b2"/>
+<path d="M63.5 275.6L62.6 277.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.5 275.6L67.4 277.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="62.6" y="273.2" width="4.8" height="2.6" rx="1" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="64.2" y="275.6" width="1.7" height="1.2" rx="0.3" fill="#3c3c43"/>
+<circle cx="65" cy="276.2" r="0.3" fill="#ffffff"/>
+<polygon points="53,271 62.2,263.3 61.2,262.1 52,269.8" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,271 67.8,263.3 68.8,262.1 78,269.8" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="92" cy="270" r="5.5" fill="#18794e"/>
+<path d="M89.5 270.1L91.5 272.1L94.6 268" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="276.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Pilot accepts, dock prepares</text>
+<rect x="42" y="291" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 313H124V313a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 313l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="305" r="1.4" fill="#ffffff"/>
+<rect x="53" y="303" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="305" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="309.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<path d="M65 306.5L59.9 304.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 306.5L70.1 304.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 306.5L59.9 308.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 306.5L70.1 308.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.9 304.5L59.9 303.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="303.6" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="303.6" r="0.8" fill="#3451b2"/>
+<path d="M70.1 304.5L70.1 303.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="303.6" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="303.6" r="0.8" fill="#3451b2"/>
+<path d="M59.9 308.6L59.9 307.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="307.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="307.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 308.6L70.1 307.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="307.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="307.7" r="0.8" fill="#3451b2"/>
+<path d="M63.5 307.6L62.6 309.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.5 307.6L67.4 309.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="62.6" y="305.2" width="4.8" height="2.6" rx="1" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="64.2" y="307.6" width="1.7" height="1.2" rx="0.3" fill="#3c3c43"/>
+<circle cx="65" cy="308.2" r="0.3" fill="#ffffff"/>
+<polygon points="53,303 43.8,295.3 42.8,296.5 52,304.2" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,303 86.2,295.3 87.2,296.5 78,304.2" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<text x="132" y="308.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Dock ready for launch</text>
+<rect x="42" y="323" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 345H124V345a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 345l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="337" r="1.4" fill="#ffffff"/>
+<rect x="53" y="335" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="337" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="341.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<path d="M65 338.5L59.9 336.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 338.5L70.1 336.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 338.5L59.9 340.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 338.5L70.1 340.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.9 336.5L59.9 335.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="335.6" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="335.6" r="0.8" fill="#3451b2"/>
+<path d="M70.1 336.5L70.1 335.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="335.6" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="335.6" r="0.8" fill="#3451b2"/>
+<path d="M59.9 340.6L59.9 339.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="339.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="339.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 340.6L70.1 339.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="339.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="339.7" r="0.8" fill="#3451b2"/>
+<path d="M63.5 339.6L62.6 341.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.5 339.6L67.4 341.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="62.6" y="337.2" width="4.8" height="2.6" rx="1" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="64.2" y="339.6" width="1.7" height="1.2" rx="0.3" fill="#3c3c43"/>
+<circle cx="65" cy="340.2" r="0.3" fill="#ffffff"/>
+<polygon points="53,335 43.8,327.3 42.8,328.5 52,336.2" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,335 86.2,327.3 87.2,328.5 78,336.2" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<rect x="90" y="327" width="13" height="9" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<path d="M90 327.8l6.5 4.4l6.5 -4.4" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="340.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Arming and takeoff commanded</text>
+<rect x="42" y="355" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 377H124V377a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 377l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="369" r="1.4" fill="#ffffff"/>
+<rect x="53" y="367" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="369" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="373.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<path d="M65 370.5L59.9 368.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 370.5L70.1 368.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 370.5L59.9 372.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 370.5L70.1 372.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.9 368.5L59.9 367.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="367.6" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="367.6" r="0.8" fill="#3451b2"/>
+<path d="M70.1 368.5L70.1 367.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="367.6" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="367.6" r="0.8" fill="#3451b2"/>
+<path d="M59.9 372.6L59.9 371.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="371.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="371.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 372.6L70.1 371.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="371.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="371.7" r="0.8" fill="#3451b2"/>
+<path d="M63.5 371.6L62.6 373.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.5 371.6L67.4 373.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="62.6" y="369.2" width="4.8" height="2.6" rx="1" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="64.2" y="371.6" width="1.7" height="1.2" rx="0.3" fill="#3c3c43"/>
+<circle cx="65" cy="372.2" r="0.3" fill="#ffffff"/>
+<polygon points="53,367 43.8,359.3 42.8,360.5 52,368.2" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,367 86.2,359.3 87.2,360.5 78,368.2" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M55.5 365a4 2.4 0 0 1 7 0" fill="none" stroke="#3a5ccc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67.5 365a4 2.4 0 0 1 7 0" fill="none" stroke="#3a5ccc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="372.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Aircraft reports armed</text>
+<rect x="42" y="387" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 409H124V409a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 409l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="401" r="1.4" fill="#ffffff"/>
+<rect x="53" y="399" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="401" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="405.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<polygon points="53,399 43.8,391.3 42.8,392.5 52,400.2" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,399 86.2,391.3 87.2,392.5 78,400.2" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M65 403Q66 400 69 398" fill="none" stroke="#c45000" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2"/>
+<path d="M70 393L63.4 390.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 393L76.6 390.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 393L63.4 395.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 393L76.6 395.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63.4 390.4L63.4 389.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="63.4" cy="389.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="63.4" cy="389.3" r="0.8" fill="#3451b2"/>
+<path d="M76.6 390.4L76.6 389.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="76.6" cy="389.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="76.6" cy="389.3" r="0.8" fill="#3451b2"/>
+<path d="M63.4 395.6L63.4 394.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="63.4" cy="394.5" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="63.4" cy="394.5" r="0.8" fill="#3451b2"/>
+<path d="M76.6 395.6L76.6 394.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="76.6" cy="394.5" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="76.6" cy="394.5" r="0.8" fill="#3451b2"/>
+<path d="M68 394.3L66.9 397" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 394.3L73.1 397" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66.9" y="391.2" width="6.2" height="3.3" rx="1.3" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="68.9" y="394.3" width="2.2" height="1.5" rx="0.4" fill="#3c3c43"/>
+<circle cx="70" cy="395.1" r="0.4" fill="#ffffff"/>
+<text x="132" y="404.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Airborne, pad empty</text>
+<rect x="42" y="419" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 441H124V441a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 441l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="433" r="1.4" fill="#ffffff"/>
+<rect x="53" y="431" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="433" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="437.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<polygon points="53,431 65,431 65,429.4 53,429.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,431 65,431 65,429.4 77,429.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M71 429Q77 422 81 427" fill="none" stroke="#c45000" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2"/>
+<path d="M92 427L85.4 424.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 427L98.6 424.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 427L85.4 429.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 427L98.6 429.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85.4 424.4L85.4 423.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="85.4" cy="423.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="85.4" cy="423.3" r="0.8" fill="#3451b2"/>
+<path d="M98.6 424.4L98.6 423.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="98.6" cy="423.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="98.6" cy="423.3" r="0.8" fill="#3451b2"/>
+<path d="M85.4 429.6L85.4 428.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="85.4" cy="428.5" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="85.4" cy="428.5" r="0.8" fill="#3451b2"/>
+<path d="M98.6 429.6L98.6 428.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="98.6" cy="428.5" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="98.6" cy="428.5" r="0.8" fill="#3451b2"/>
+<path d="M90 428.3L88.9 431" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 428.3L95.1 431" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="88.9" y="425.2" width="6.2" height="3.3" rx="1.3" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="90.9" y="428.3" width="2.2" height="1.5" rx="0.4" fill="#3c3c43"/>
+<circle cx="92" cy="429.1" r="0.4" fill="#ffffff"/>
+<text x="132" y="436.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Dock closed, aircraft en route</text>
+<rect x="42" y="451" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 473H124V473a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 473l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="465" r="1.4" fill="#ffffff"/>
+<rect x="53" y="463" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="465" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="469.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<polygon points="53,463 65,463 65,461.4 53,461.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,463 65,463 65,461.4 77,461.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M112 456L105.4 453.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 456L118.6 453.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 456L105.4 458.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 456L118.6 458.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M105.4 453.4L105.4 452.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="105.4" cy="452.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="105.4" cy="452.3" r="0.8" fill="#3451b2"/>
+<path d="M118.6 453.4L118.6 452.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="118.6" cy="452.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="118.6" cy="452.3" r="0.8" fill="#3451b2"/>
+<path d="M105.4 458.6L105.4 457.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="105.4" cy="457.5" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="105.4" cy="457.5" r="0.8" fill="#3451b2"/>
+<path d="M118.6 458.6L118.6 457.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="118.6" cy="457.5" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="118.6" cy="457.5" r="0.8" fill="#3451b2"/>
+<path d="M110 457.3L108.9 460" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M114 457.3L115.1 460" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="108.9" y="454.2" width="6.2" height="3.3" rx="1.3" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="110.9" y="457.3" width="2.2" height="1.5" rx="0.4" fill="#3c3c43"/>
+<circle cx="112" cy="458.1" r="0.4" fill="#ffffff"/>
+<text x="132" y="468.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Arrives on scene</text>
+<rect x="42" y="483" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 505H124V505a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<polygon points="112,491 99,505 125,505" fill="#f8e1d6"/>
+<path d="M112 505l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="497" r="1.4" fill="#ffffff"/>
+<rect x="53" y="495" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="497" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="501.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<polygon points="53,495 65,495 65,493.4 53,493.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,495 65,495 65,493.4 77,493.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M112 488L105.4 485.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 488L118.6 485.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 488L105.4 490.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 488L118.6 490.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M105.4 485.4L105.4 484.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="105.4" cy="484.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="105.4" cy="484.3" r="0.8" fill="#3451b2"/>
+<path d="M118.6 485.4L118.6 484.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="118.6" cy="484.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="118.6" cy="484.3" r="0.8" fill="#3451b2"/>
+<path d="M105.4 490.6L105.4 489.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="105.4" cy="489.5" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="105.4" cy="489.5" r="0.8" fill="#3451b2"/>
+<path d="M118.6 490.6L118.6 489.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="118.6" cy="489.5" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="118.6" cy="489.5" r="0.8" fill="#3451b2"/>
+<path d="M110 489.3L108.9 492" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M114 489.3L115.1 492" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="108.9" y="486.2" width="6.2" height="3.3" rx="1.3" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="110.9" y="489.3" width="2.2" height="1.5" rx="0.4" fill="#3c3c43"/>
+<circle cx="112" cy="490.1" r="0.4" fill="#ffffff"/>
+<text x="132" y="500.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Target in the camera's view</text>
+<rect x="42" y="515" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 537H124V537a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 537l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="529" r="1.4" fill="#ffffff"/>
+<rect x="53" y="527" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="529" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="533.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<polygon points="53,527 62.2,519.3 61.2,518.1 52,525.8" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,527 67.8,519.3 68.8,518.1 78,525.8" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M112 524Q108 519 103 523" fill="none" stroke="#c45000" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2"/>
+<path d="M92 523L85.4 520.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 523L98.6 520.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 523L85.4 525.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 523L98.6 525.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85.4 520.4L85.4 519.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="85.4" cy="519.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="85.4" cy="519.3" r="0.8" fill="#3451b2"/>
+<path d="M98.6 520.4L98.6 519.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="98.6" cy="519.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="98.6" cy="519.3" r="0.8" fill="#3451b2"/>
+<path d="M85.4 525.6L85.4 524.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="85.4" cy="524.5" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="85.4" cy="524.5" r="0.8" fill="#3451b2"/>
+<path d="M98.6 525.6L98.6 524.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="98.6" cy="524.5" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="98.6" cy="524.5" r="0.8" fill="#3451b2"/>
+<path d="M90 524.3L88.9 527" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 524.3L95.1 527" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="88.9" y="521.2" width="6.2" height="3.3" rx="1.3" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="90.9" y="524.3" width="2.2" height="1.5" rx="0.4" fill="#3c3c43"/>
+<circle cx="92" cy="525.1" r="0.4" fill="#ffffff"/>
+<text x="132" y="532.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Released, dock prepares</text>
+<rect x="42" y="547" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 569H124V569a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 569l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="561" r="1.4" fill="#ffffff"/>
+<rect x="53" y="559" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="561" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="565.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<polygon points="53,559 43.8,551.3 42.8,552.5 52,560.2" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,559 86.2,551.3 87.2,552.5 78,560.2" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M61 565a4 2.6 0 0 1 8 0" fill="none" stroke="#3a5ccc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 553L58.4 550.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 553L71.6 550.4" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 553L58.4 555.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 553L71.6 555.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58.4 550.4L58.4 549.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="58.4" cy="549.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="58.4" cy="549.3" r="0.8" fill="#3451b2"/>
+<path d="M71.6 550.4L71.6 549.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="71.6" cy="549.3" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="71.6" cy="549.3" r="0.8" fill="#3451b2"/>
+<path d="M58.4 555.6L58.4 554.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="58.4" cy="554.5" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="58.4" cy="554.5" r="0.8" fill="#3451b2"/>
+<path d="M71.6 555.6L71.6 554.5" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="71.6" cy="554.5" rx="3.7" ry="1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="71.6" cy="554.5" r="0.8" fill="#3451b2"/>
+<path d="M63 554.3L61.9 557" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67 554.3L68.1 557" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="61.9" y="551.2" width="6.2" height="3.3" rx="1.3" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="63.9" y="554.3" width="2.2" height="1.5" rx="0.4" fill="#3c3c43"/>
+<circle cx="65" cy="555.1" r="0.4" fill="#ffffff"/>
+<text x="132" y="564.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Dock ready, aircraft descends</text>
+<rect x="42" y="579" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 601H124V601a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 601l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="593" r="1.4" fill="#ffffff"/>
+<rect x="53" y="591" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="593" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="597.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<path d="M65 594.5L59.9 592.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 594.5L70.1 592.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 594.5L59.9 596.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 594.5L70.1 596.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.9 592.5L59.9 591.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="591.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="591.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 592.5L70.1 591.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="591.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="591.7" r="0.8" fill="#3451b2"/>
+<path d="M59.9 596.6L59.9 595.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="595.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="595.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 596.6L70.1 595.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="595.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="595.7" r="0.8" fill="#3451b2"/>
+<path d="M63.5 595.6L62.6 597.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.5 595.6L67.4 597.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="62.6" y="593.2" width="4.8" height="2.6" rx="1" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="64.2" y="595.6" width="1.7" height="1.2" rx="0.3" fill="#3c3c43"/>
+<circle cx="65" cy="596.2" r="0.3" fill="#ffffff"/>
+<polygon points="53,591 43.8,583.3 42.8,584.5 52,592.2" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,591 86.2,583.3 87.2,584.5 78,592.2" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M55.5 589a4 2.4 0 0 1 7 0" fill="none" stroke="#3a5ccc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67.5 589a4 2.4 0 0 1 7 0" fill="none" stroke="#3a5ccc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="596.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Touchdown: landed, still armed</text>
+<rect x="42" y="611" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 633H124V633a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 633l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="625" r="1.4" fill="#ffffff"/>
+<rect x="53" y="623" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="625" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="629.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<path d="M65 626.5L59.9 624.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 626.5L70.1 624.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 626.5L59.9 628.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 626.5L70.1 628.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.9 624.5L59.9 623.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="623.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="623.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 624.5L70.1 623.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="623.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="623.7" r="0.8" fill="#3451b2"/>
+<path d="M59.9 628.6L59.9 627.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="627.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="627.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 628.6L70.1 627.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="627.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="627.7" r="0.8" fill="#3451b2"/>
+<path d="M63.5 627.6L62.6 629.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.5 627.6L67.4 629.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="62.6" y="625.2" width="4.8" height="2.6" rx="1" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="64.2" y="627.6" width="1.7" height="1.2" rx="0.3" fill="#3c3c43"/>
+<circle cx="65" cy="628.2" r="0.3" fill="#ffffff"/>
+<polygon points="53,623 62.2,615.3 61.2,614.1 52,621.8" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,623 67.8,615.3 68.8,614.1 78,621.8" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<text x="132" y="628.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Disarmed, not yet secured</text>
+<rect x="42" y="643" width="82" height="26" rx="4" fill="#f7f8ff"/>
+<path d="M42 665H124V665a4 4 0 0 1 -4 4H46a4 4 0 0 1 -4 -4z" fill="#e4e5ea"/>
+<path d="M112 665l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="657" r="1.4" fill="#ffffff"/>
+<rect x="53" y="655" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="55" y="657" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="55.5" y="661.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<path d="M65 658.5L59.9 656.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 658.5L70.1 656.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 658.5L59.9 660.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 658.5L70.1 660.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.9 656.5L59.9 655.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="655.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="655.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 656.5L70.1 655.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="655.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="655.7" r="0.8" fill="#3451b2"/>
+<path d="M59.9 660.6L59.9 659.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="59.9" cy="659.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="59.9" cy="659.7" r="0.8" fill="#3451b2"/>
+<path d="M70.1 660.6L70.1 659.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70.1" cy="659.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="70.1" cy="659.7" r="0.8" fill="#3451b2"/>
+<path d="M63.5 659.6L62.6 661.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66.5 659.6L67.4 661.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="62.6" y="657.2" width="4.8" height="2.6" rx="1" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="64.2" y="659.6" width="1.7" height="1.2" rx="0.3" fill="#3c3c43"/>
+<circle cx="65" cy="660.2" r="0.3" fill="#ffffff"/>
+<polygon points="53,655 65,655 65,653.4 53,653.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="77,655 65,655 65,653.4 77,653.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M89 649l-3 4.5h3l-1 4l4 -5.5h-3l1 -3z" fill="#ff6600" stroke="#c45000" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="660.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#3c3c43">Secured and charging</text>
+<rect x="344" y="197" width="63.2" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="350" y="212" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">RECEIVED</text>
+<text x="414.2" y="212" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#67676c">optional</text>
+<rect x="344" y="229" width="140.1" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="350" y="244" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">PENDING_CONFIRMATION</text>
+<rect x="343" y="260" width="65.2" height="56" rx="6" fill="#eeefff"/>
+<text x="350" y="308" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ACCEPTED</text>
+<rect x="344" y="261" width="63.2" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="350" y="276" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">ACCEPTED</text>
+<rect x="343" y="324" width="52.4" height="312" rx="6" fill="#eeefff"/>
+<text x="350" y="372" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ACTIVE</text>
+<text x="350" y="404" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ACTIVE</text>
+<text x="350" y="436" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ACTIVE</text>
+<text x="350" y="468" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ACTIVE</text>
+<text x="350" y="500" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ACTIVE</text>
+<text x="350" y="532" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ACTIVE</text>
+<text x="350" y="564" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ACTIVE</text>
+<text x="350" y="596" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ACTIVE</text>
+<text x="350" y="628" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ACTIVE</text>
+<rect x="344" y="325" width="50.4" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="350" y="340" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">ACTIVE</text>
+<rect x="344" y="645" width="69.6" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="350" y="660" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">COMPLETED</text>
+<rect x="493" y="196" width="39.6" height="56" rx="6" fill="#eeefff"/>
+<text x="500" y="244" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">NONE</text>
+<rect x="494" y="197" width="37.6" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="500" y="212" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">NONE</text>
+<rect x="493" y="260" width="71.6" height="56" rx="6" fill="#eeefff"/>
+<text x="500" y="308" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">PREPARING</text>
+<rect x="494" y="261" width="69.6" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="500" y="276" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">PREPARING</text>
+<rect x="493" y="324" width="71.6" height="88" rx="6" fill="#eeefff"/>
+<text x="500" y="372" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">LAUNCHING</text>
+<text x="500" y="404" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">LAUNCHING</text>
+<rect x="494" y="325" width="69.6" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="500" y="340" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">LAUNCHING</text>
+<rect x="494" y="421" width="63.2" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="500" y="436" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">EN_ROUTE</text>
+<rect x="493" y="452" width="65.2" height="56" rx="6" fill="#eeefff"/>
+<text x="500" y="500" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ON_SCENE</text>
+<rect x="494" y="453" width="63.2" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="500" y="468" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">ON_SCENE</text>
+<rect x="494" y="517" width="69.6" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="500" y="532" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">RETURNING</text>
+<rect x="494" y="549" width="56.8" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="500" y="564" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">LANDING</text>
+<rect x="493" y="580" width="52.4" height="56" rx="6" fill="#eeefff"/>
+<text x="500" y="628" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">LANDED</text>
+<rect x="494" y="581" width="50.4" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="500" y="596" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">LANDED</text>
+<rect x="494" y="645" width="56.8" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="500" y="660" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">SECURED</text>
+<rect x="665" y="196" width="39.6" height="56" rx="6" fill="#eeefff"/>
+<text x="672" y="244" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">IDLE</text>
+<rect x="666" y="197" width="37.6" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="672" y="212" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">IDLE</text>
+<rect x="666" y="261" width="114.5" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="672" y="276" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">PREPARING_LAUNCH</text>
+<rect x="665" y="292" width="116.5" height="120" rx="6" fill="#eeefff"/>
+<text x="672" y="340" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">READY_FOR_LAUNCH</text>
+<text x="672" y="372" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">READY_FOR_LAUNCH</text>
+<text x="672" y="404" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">READY_FOR_LAUNCH</text>
+<rect x="666" y="293" width="114.5" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="672" y="308" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">READY_FOR_LAUNCH</text>
+<rect x="665" y="420" width="39.6" height="88" rx="6" fill="#eeefff"/>
+<text x="672" y="468" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">IDLE</text>
+<text x="672" y="500" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">IDLE</text>
+<rect x="666" y="421" width="37.6" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="672" y="436" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">IDLE</text>
+<rect x="666" y="517" width="127.3" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="672" y="532" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">PREPARING_RECOVERY</text>
+<rect x="665" y="548" width="129.3" height="56" rx="6" fill="#eeefff"/>
+<text x="672" y="596" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">READY_FOR_RECOVERY</text>
+<rect x="666" y="549" width="127.3" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="672" y="564" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">READY_FOR_RECOVERY</text>
+<rect x="666" y="613" width="63.2" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="672" y="628" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">SECURING</text>
+<rect x="666" y="645" width="37.6" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="672" y="660" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">IDLE</text>
+<rect x="803" y="196" width="52.4" height="56" rx="6" fill="#eeefff"/>
+<text x="810" y="244" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">CLOSED</text>
+<rect x="804" y="197" width="50.4" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="810" y="212" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">CLOSED</text>
+<rect x="804" y="261" width="56.8" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="810" y="276" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">OPENING</text>
+<rect x="803" y="292" width="39.6" height="120" rx="6" fill="#eeefff"/>
+<text x="810" y="340" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">OPEN</text>
+<text x="810" y="372" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">OPEN</text>
+<text x="810" y="404" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">OPEN</text>
+<rect x="804" y="293" width="37.6" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="810" y="308" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">OPEN</text>
+<rect x="803" y="420" width="52.4" height="88" rx="6" fill="#eeefff"/>
+<text x="810" y="468" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">CLOSED</text>
+<text x="810" y="500" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">CLOSED</text>
+<rect x="804" y="421" width="50.4" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="810" y="436" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">CLOSED</text>
+<rect x="804" y="517" width="56.8" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="810" y="532" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">OPENING</text>
+<rect x="803" y="548" width="39.6" height="56" rx="6" fill="#eeefff"/>
+<text x="810" y="596" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">OPEN</text>
+<rect x="804" y="549" width="37.6" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="810" y="564" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">OPEN</text>
+<rect x="804" y="613" width="56.8" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="810" y="628" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">CLOSING</text>
+<rect x="804" y="645" width="50.4" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="810" y="660" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">CLOSED</text>
+<rect x="871" y="196" width="58.8" height="88" rx="6" fill="#eeefff"/>
+<text x="878" y="244" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">SECURED</text>
+<text x="878" y="276" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">SECURED</text>
+<rect x="872" y="197" width="56.8" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="878" y="212" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">SECURED</text>
+<rect x="871" y="292" width="58.8" height="88" rx="6" fill="#eeefff"/>
+<text x="878" y="340" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">PRESENT</text>
+<text x="878" y="372" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">PRESENT</text>
+<rect x="872" y="293" width="56.8" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="878" y="308" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">PRESENT</text>
+<rect x="871" y="388" width="52.4" height="184" rx="6" fill="#eeefff"/>
+<text x="878" y="436" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ABSENT</text>
+<text x="878" y="468" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ABSENT</text>
+<text x="878" y="500" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ABSENT</text>
+<text x="878" y="532" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ABSENT</text>
+<text x="878" y="564" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">ABSENT</text>
+<rect x="872" y="389" width="50.4" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="878" y="404" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">ABSENT</text>
+<rect x="871" y="580" width="58.8" height="56" rx="6" fill="#eeefff"/>
+<text x="878" y="628" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#67676c">PRESENT</text>
+<rect x="872" y="581" width="56.8" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="878" y="596" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">PRESENT</text>
+<rect x="872" y="645" width="56.8" height="22" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="878" y="660" font-family="ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" font-size="10.5" fill="#3451b2" font-weight="600">SECURED</text>
+<rect x="584.5" y="368" width="5" height="32" rx="0" fill="#3a5ccc"/>
+<rect x="584.5" y="400" width="5" height="32" rx="0" fill="#3a5ccc"/>
+<rect x="584.5" y="432" width="5" height="32" rx="0" fill="#3a5ccc"/>
+<rect x="584.5" y="464" width="5" height="32" rx="0" fill="#3a5ccc"/>
+<rect x="584.5" y="496" width="5" height="32" rx="0" fill="#3a5ccc"/>
+<rect x="584.5" y="528" width="5" height="32" rx="0" fill="#3a5ccc"/>
+<rect x="584.5" y="560" width="5" height="32" rx="0" fill="#3a5ccc"/>
+<circle cx="587" cy="208" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="587" cy="240" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="587" cy="272" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="587" cy="304" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="587" cy="336" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="587" cy="368" r="10" fill="#ffffff" stroke="#5672cd" stroke-width="1.2"/>
+<circle cx="587" cy="368" r="6" fill="#3a5ccc"/>
+<circle cx="587" cy="400" r="6" fill="#3a5ccc"/>
+<circle cx="587" cy="432" r="6" fill="#3a5ccc"/>
+<circle cx="587" cy="464" r="6" fill="#3a5ccc"/>
+<circle cx="587" cy="496" r="6" fill="#3a5ccc"/>
+<circle cx="587" cy="528" r="6" fill="#3a5ccc"/>
+<circle cx="587" cy="560" r="6" fill="#3a5ccc"/>
+<circle cx="587" cy="592" r="6" fill="#3a5ccc"/>
+<circle cx="587" cy="624" r="10" fill="#f6f6f7" stroke="#5672cd" stroke-width="1.2"/>
+<circle cx="587" cy="624" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="587" cy="656" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<rect x="612.5" y="400" width="5" height="32" rx="0" fill="#3a5ccc"/>
+<rect x="612.5" y="432" width="5" height="32" rx="0" fill="#3a5ccc"/>
+<rect x="612.5" y="464" width="5" height="32" rx="0" fill="#3a5ccc"/>
+<rect x="612.5" y="496" width="5" height="32" rx="0" fill="#3a5ccc"/>
+<rect x="612.5" y="528" width="5" height="32" rx="0" fill="#3a5ccc"/>
+<circle cx="615" cy="208" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="615" cy="240" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="615" cy="272" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="615" cy="304" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="615" cy="336" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="615" cy="368" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="615" cy="400" r="10" fill="#ffffff" stroke="#5672cd" stroke-width="1.2"/>
+<circle cx="615" cy="400" r="6" fill="#3a5ccc"/>
+<circle cx="615" cy="432" r="6" fill="#3a5ccc"/>
+<circle cx="615" cy="464" r="6" fill="#3a5ccc"/>
+<circle cx="615" cy="496" r="6" fill="#3a5ccc"/>
+<circle cx="615" cy="528" r="6" fill="#3a5ccc"/>
+<circle cx="615" cy="560" r="6" fill="#3a5ccc"/>
+<circle cx="615" cy="592" r="10" fill="#f6f6f7" stroke="#5672cd" stroke-width="1.2"/>
+<circle cx="615" cy="592" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="615" cy="624" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="615" cy="656" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="208" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="240" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="272" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="304" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="336" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="368" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="400" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="432" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="464" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="496" r="10" fill="#ffffff" stroke="#5672cd" stroke-width="1.2"/>
+<circle cx="643" cy="496" r="6" fill="#3a5ccc"/>
+<circle cx="643" cy="528" r="10" fill="#f6f6f7" stroke="#5672cd" stroke-width="1.2"/>
+<circle cx="643" cy="528" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="560" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="592" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="624" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<circle cx="643" cy="656" r="4.5" fill="#ffffff" stroke="#c2c2c4" stroke-width="1.5"/>
+<rect x="24" y="14" width="304" height="148" rx="8" fill="#f6f6f7" stroke="#e2e2e3" stroke-width="1"/>
+<image x="36" y="21" width="104.3" height="20" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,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"/>
+<text x="152" y="36" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#3c3c43" font-weight="600">fields at each event</text>
+<rect x="34" y="51" width="24" height="10" rx="1.5" fill="#ffffff" stroke="#3451b2" stroke-width="1.1"/>
+<rect x="36" y="53" width="20" height="6" rx="0.8" fill="#e9eaff"/>
+<rect x="36.5" y="57.8" width="19" height="1.2" rx="0.6" fill="#5672cd"/>
+<path d="M46 54.5L40.9 52.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 54.5L51.1 52.5" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 54.5L40.9 56.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 54.5L51.1 56.6" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.9 52.5L40.9 51.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="40.9" cy="51.6" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="40.9" cy="51.6" r="0.8" fill="#3451b2"/>
+<path d="M51.1 52.5L51.1 51.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="51.1" cy="51.6" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="51.1" cy="51.6" r="0.8" fill="#3451b2"/>
+<path d="M40.9 56.6L40.9 55.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="40.9" cy="55.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="40.9" cy="55.7" r="0.8" fill="#3451b2"/>
+<path d="M51.1 56.6L51.1 55.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="51.1" cy="55.7" rx="2.9" ry="0.8" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="51.1" cy="55.7" r="0.8" fill="#3451b2"/>
+<path d="M44.5 55.6L43.6 57.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M47.5 55.6L48.4 57.6" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="43.6" y="53.2" width="4.8" height="2.6" rx="1" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="45.1" y="55.6" width="1.7" height="1.2" rx="0.3" fill="#3c3c43"/>
+<circle cx="46" cy="56.2" r="0.3" fill="#ffffff"/>
+<polygon points="34,51 46,51 46,49.4 34,49.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="58,51 46,51 46,49.4 58,49.4" fill="#ffffff" stroke="#3451b2" stroke-width="1" stroke-linejoin="round"/>
+<text x="64" y="59" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">dock bay</text>
+<path d="M140 54L132.8 51.1" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140 54L147.2 51.1" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140 54L132.8 56.9" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140 54L147.2 56.9" fill="none" stroke="#3451b2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132.8 51.1L132.8 49.9" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="132.8" cy="49.9" rx="4.1" ry="1.1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="132.8" cy="49.9" r="0.8" fill="#3451b2"/>
+<path d="M147.2 51.1L147.2 49.9" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="147.2" cy="49.9" rx="4.1" ry="1.1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="147.2" cy="49.9" r="0.8" fill="#3451b2"/>
+<path d="M132.8 56.9L132.8 55.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="132.8" cy="55.7" rx="4.1" ry="1.1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="132.8" cy="55.7" r="0.8" fill="#3451b2"/>
+<path d="M147.2 56.9L147.2 55.7" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="147.2" cy="55.7" rx="4.1" ry="1.1" fill="#e9eaff" stroke="#5672cd" stroke-width="0.8"/>
+<circle cx="147.2" cy="55.7" r="0.8" fill="#3451b2"/>
+<path d="M137.8 55.4L136.6 58.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M142.2 55.4L143.4 58.3" fill="none" stroke="#3451b2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="136.6" y="52.1" width="6.7" height="3.6" rx="1.4" fill="#ff6600" stroke="#c45000" stroke-width="0.8"/>
+<rect x="138.8" y="55.4" width="2.4" height="1.7" rx="0.5" fill="#3c3c43"/>
+<circle cx="140" cy="56.3" r="0.5" fill="#ffffff"/>
+<text x="156" y="59" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">aircraft</text>
+<path d="M226 63l-3.4 -5.6a4 4 0 1 1 6.8 0z" fill="#ff6600" stroke="#c45000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="226" cy="55" r="1.4" fill="#ffffff"/>
+<text x="236" y="59" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">incident</text>
+<rect x="34" y="68" width="46" height="18" rx="4" fill="#e9eaff" stroke="#5672cd" stroke-width="1"/>
+<text x="90" y="81.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">value changed at this event</text>
+<rect x="34" y="91" width="46" height="18" rx="4" fill="#eeefff"/>
+<text x="90" y="104.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">value unchanged</text>
+<rect x="41" y="116" width="5" height="14" rx="0" fill="#3a5ccc"/>
+<circle cx="43.5" cy="123" r="6" fill="#3a5ccc"/>
+<text x="56" y="127" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">flag set</text>
+<circle cx="124" cy="123" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<text x="135" y="127" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">flag clear</text>
+<circle cx="210" cy="123" r="10" fill="#f6f6f7" stroke="#5672cd" stroke-width="1.2"/>
+<circle cx="210" cy="123" r="4.5" fill="#f6f6f7" stroke="#c2c2c4" stroke-width="1.5"/>
+<text x="226" y="127" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">flag changed</text>
+<rect x="34" y="138" width="46" height="9" rx="0" fill="#ffffff"/>
+<rect x="34" y="147" width="46" height="1" rx="0" fill="#c2c2c4"/>
+<rect x="34" y="138" width="46" height="18" rx="0" fill="none" stroke="#e2e2e3" stroke-width="1"/>
+<text x="90" y="151.5" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#67676c">shading groups the rows of one phase</text>
+</svg>
